@@ -13,26 +13,23 @@ import HomePage from "./dashboard/home/HomePage";
 const App = () => {
   return (
     <div>
-     <BrowserRouter>
-  <Routes>
-    {/* Public Routes */}
-    <Route path="/" element={<Login />} />
-    <Route path="/signup" element={<Signup />} />
-    <Route path="/confirm" element={<ConfirmEmail />} />
-    <Route path="/forgot" element={<ForgotPassword />} />
-    <Route path="/reset" element={<ResetEmail />} />
-    
+  <BrowserRouter>
+    <Routes>
+      {/* Public Routes */}
+      <Route path="/" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/confirm" element={<ConfirmEmail />} />
+      <Route path="/forgot" element={<ForgotPassword />} />
+      <Route path="/reset" element={<ResetEmail />} />
 
-    {/* Protected Routes */}
-            <Route element={<ProtectedRoute />}>
+      {/* Protected Routes */}
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<DashBoard />} />
+        <Route path="/home" element={<HomePage />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>
 
-    <Route path="/dashboard" element={<DashBoard />} />
-
-        
-              <Route path="/home" element={<HomePage />} />
-     </Route>
-  </Routes>
-</BrowserRouter>
 
     </div>
   );
