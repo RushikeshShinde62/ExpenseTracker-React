@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabase/SupaBaseClient';
 import HomePage from './home/HomePage';
+import MainSideBar from '../components/sidebar/MainSideBar';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -21,16 +22,22 @@ const Dashboard = () => {
   
 
       {/* ✅ Logout Button */}
-      <button
+      {/* <button
         onClick={handleLogout}
         className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
       >
         Logout
-      </button>
+      </button> */}
+    
 
+    <div className='flex '>
+        <MainSideBar/>
+       
 
        <HomePage/>
-        
+        </div>
+
+
     </div>
   );
 };

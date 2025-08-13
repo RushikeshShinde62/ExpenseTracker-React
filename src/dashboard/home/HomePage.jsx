@@ -5,32 +5,45 @@ import {Search } from "lucide-react"
 export default function HomePage() {
   const [userName, setUserName] = useState("");
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      const { data, error } = await supabase.auth.getUser();
-      if (error) {
-        console.error("Error fetching user:", error.message);
-        return;
-      }
-      if (data.user) {
-        // Default is email unless you stored a "name" in user_metadata
-        const name = data.user.user_metadata?.name || data.user.email;
-        setUserName(name);
-      }
-    };
+ useEffect(() => {
+  const fetchUser = async () => {
+    const { data, error } = await supabase.auth.getUser();
+    if (error) {
+      console.error("Error fetching user:", error.message);
+      return;
+    }
+    if (data.user) {
+      const fullName = data.user.user_metadata?.name || data.user.email;
+      const firstName = fullName.split(" ")[0];
+      setUserName(firstName);
+    }
+  };
 
-    fetchUser();
-  }, []);
+  fetchUser();
+}, []);
 
   return (
     <div>
-     <div className="flex justify-start items-center gap-2">
+     <div className="flex justify-start items-center gap-2 mx-10">
            
      <p className="text-[28px] font-semibold"> Hi ! {userName}, </p>
-     <p className="font-light text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
-    <p className="">
-         <Search size={20} className="" color="#969292" strokeWidth={1.5} /> </p>
-      <input type="text"  className="input  w-[306px] h-[32px] rounded-full" /> 
+     <p className="font-normal text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
+
+
+      <div className="relative flex items-center mt-7 mb-5">
+  <input
+    type="text"
+    className="w-[306px] h-[32px] pl-3 pr-10 text-sm font-normal rounded-full text-gray-800 border border-gray-300  placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
+  />
+  <Search
+    strokeWidth={2}
+    className="absolute right-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
+    onClick={() => console.log("Search clicked")}
+  />
+</div>
+
+  
+
      </div>
   
   
