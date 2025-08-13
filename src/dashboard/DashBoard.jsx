@@ -34,7 +34,7 @@ const Dashboard = () => {
         <MainSideBar/>
        
 
-       <HomePage/>
+       {/* <HomePage/> */}
         </div>
 
 

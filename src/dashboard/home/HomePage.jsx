@@ -24,7 +24,7 @@ export default function HomePage() {
 
   return (
     <div>
-     <div className="flex justify-start items-center gap-2 mx-10">
+     <div className="flex justify-start items-center gap-2 -mt-20 ml-4">
            
      <p className="text-[28px] font-semibold"> Hi ! {userName}, </p>
      <p className="font-normal text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
