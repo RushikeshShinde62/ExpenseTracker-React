@@ -1,0 +1,81 @@
+import React from 'react'
+import Btn1 from '../../../components/buttons/Btn1'
+
+const PendingRefur = () => {
+  return (
+    <div className='p-7'>
+            {/* Pending Reimbusment  */}
+      <div>
+        <div className="flex justify-between items-center mb-3 max-w-[567px]">
+          {" "}
+          <h1 className="text-[16px] font-medium">Pending Reimbusment  </h1>
+          <button>
+            <Btn1 />
+          </button>
+        </div>
+
+        <div>
+          <div className="overflow-x-auto ">
+            <table className="table border-2 border-[#662caa4d] h-[319px] w-[567px]">
+              {/* head */}
+              <thead>
+                <tr className="bg-[#f5f5f5] text-[14px] font-semibold">
+                  <th>Name</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody className="bg-white">
+                {/* row 1 */}
+                <tr>
+                  <td>Harsh Lokhande <br/>
+                      “Channai Trip” List
+                  </td>
+                  <td>Rs.1000</td>
+                </tr>
+                {/* row 2 */}
+                <tr>
+                    <td>Harsh Lokhande <br/>
+                      “Channai Trip” List
+                  </td>
+                  <td>Rs.2000</td>
+                </tr>
+                {/* row 3 */}
+                <tr>
+                  <td>Harsh Lokhande <br/>
+                      “Channai Trip” List
+                  </td>
+                  <td>Rs.3000</td>
+                </tr>
+                {/* row 4 */}
+
+                <tr>
+                  <td>Harsh Lokhande <br/>
+                      “Channai Trip” List
+                  </td>
+                  <td>Rs.4000</td>
+                </tr>
+                {/* row 5 */}
+
+                <tr>
+                   <td>Harsh Lokhande <br/>
+                      “Channai Trip” List
+                  </td>
+                  <td>Rs.5000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+          {/* Expenses this weak */}
+
+      <div>
+       <h1 className='text-[16px] font-medium text-[#4b5563]'>Expenses This Week</h1>    
+    </div>   
+
+    </div>
+  )
+}
+
+export default PendingRefur

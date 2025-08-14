@@ -100,8 +100,8 @@ const MainSideBar = () => {
               {/* Profile pinned at bottom */}
              {/* Bottom section pinned */}
 <div className="absolute bottom-[100px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-  <img src="/sidebar/profile.png" className="h-[30px] w-auto" />
-  <p>{userName || "No User Name"}</p>
+  <img src="/sidebar/profile.png" className="h-[30px] w-auto " />
+  <p className="text-[12px]">{userName || "No User Name"}</p>
 </div>
 
             </div>

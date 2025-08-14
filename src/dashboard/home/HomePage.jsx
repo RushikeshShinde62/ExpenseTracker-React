@@ -1,9 +1,19 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../../supabase/SupaBaseClient";
 import {Search } from "lucide-react"
+import RecentActivity from "./recent/RecentActivity";
+import PendingRefur from "./recent/PendingRefur";
 
 export default function HomePage() {
   const [userName, setUserName] = useState("");
+
+
+  const buttons = [
+  { id: 1, label: "Create List", icon: "/home/list.png", onClick: () => console.log("Create List clicked") },
+  { id: 2, label: "All List", icon: "/sidebar/bullets.png", onClick: () => console.log("All List clicked") },
+  { id: 3, label: "Team", icon: "/home/team.png", onClick: () => console.log("Team clicked") },
+  { id: 4, label: "Report", icon: "/home/report.png", onClick: () => console.log("Report clicked") },
+];
 
  useEffect(() => {
   const fetchUser = async () => {
@@ -42,13 +52,29 @@ export default function HomePage() {
   />
 </div>
 
-  
+    
 
      </div>
   
-  
+     
+     <div className="flex flex-row gap-3 mx-4">
+  {buttons.map((btn) => (
+    <div
+      key={btn.id}
+      className="flex justify-center items-center gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer"
+      onClick={btn.onClick}
+    >
+      <img src={btn.icon} alt={btn.label} className="w-[17px] h-auto" />
+      <p>{btn.label}</p>
+    </div>
+  ))}
+</div>
 
-
+       {/* Recent List And  Activity  */}
+ 
+        <RecentActivity/>
+        <PendingRefur/>
+     
     </div>
   );
 }
