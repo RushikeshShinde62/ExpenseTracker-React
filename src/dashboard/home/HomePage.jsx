@@ -73,8 +73,9 @@ export default function HomePage() {
        {/* Recent List And  Activity  */}
  
         <RecentActivity/>
-        <PendingRefur/>
-     
+       <div className="-mt-3">
+         <PendingRefur />
+       </div>
     </div>
   );
 }

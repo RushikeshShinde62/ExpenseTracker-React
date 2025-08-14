@@ -16,7 +16,7 @@ const RecentActivity = () => {
 
         <div>
           <div className="overflow-x-auto ">
-            <table className="table border-2 border-[#662caa4d] h-[240px] w-[567px]">
+            <table className="table border-2 border-[#e0d5ee] h-[240px] w-[567px]">
               {/* head */}
               <thead>
                 <tr className="bg-[#f5f5f5] text-[14px] font-semibold">
@@ -70,7 +70,7 @@ const RecentActivity = () => {
 
         <div>
           <div className="overflow-x-auto">
-            <table className="table border-2 border-[#662caa4d] w-[630px] h-[239px]">
+            <table className="table border-2 border-[#e0d5ee] w-[630px] h-[239px]">
               {/* head */}
               <thead>
                 <tr className="bg-[#f5f5f5] text-[14px] font-semibold">

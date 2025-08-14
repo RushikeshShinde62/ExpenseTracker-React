@@ -1,9 +1,10 @@
 import React from 'react'
 import Btn1 from '../../../components/buttons/Btn1'
+import ChartComponent from '../../../components/chart/ChartComponent'
 
 const PendingRefur = () => {
   return (
-    <div className='p-7'>
+    <div className='p-5 flex justify-between  mb-3'>
             {/* Pending Reimbusment  */}
       <div>
         <div className="flex justify-between items-center mb-3 max-w-[567px]">
@@ -16,7 +17,7 @@ const PendingRefur = () => {
 
         <div>
           <div className="overflow-x-auto ">
-            <table className="table border-2 border-[#662caa4d] h-[319px] w-[567px]">
+            <table className="table border-2 border-[#e0d5ee] h-[319px] w-[567px]">
               {/* head */}
               <thead>
                 <tr className="bg-[#f5f5f5] text-[14px] font-semibold">
@@ -70,8 +71,11 @@ const PendingRefur = () => {
 
           {/* Expenses this weak */}
 
-      <div>
-       <h1 className='text-[16px] font-medium text-[#4b5563]'>Expenses This Week</h1>    
+      <div >
+       <h1 className='text-[16px] font-medium text-[#4b5563] mb-3'>Expenses This Week</h1>    
+        <div className="outer-box">
+      <ChartComponent />
+    </div>
     </div>   
 
     </div>
