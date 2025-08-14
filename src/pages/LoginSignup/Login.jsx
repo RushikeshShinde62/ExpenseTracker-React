@@ -80,7 +80,7 @@ const handleLogin = async (e) => {
 
 
   return (
-    <div>
+    <div className='min-h-screen'>
       <img src="/logos/main.png" className="w-[150px]  p-2" />
    
 
