@@ -30,7 +30,7 @@ const Dashboard = () => {
       </button> */}
     
 
-    <div className='flex '>
+    <div className='flex'>
         <MainSideBar/>
        
 

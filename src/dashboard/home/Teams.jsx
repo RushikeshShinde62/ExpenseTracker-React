@@ -15,7 +15,7 @@ const Teams = () => {
             className="h-[11px] w-auto mt-2"
             alt="arrow"
           />
-          <p className="font-semibold">Teams</p>
+          <p className="font-semibold text-[#4b5563]">Teams</p>
         </div>
         <div>
           <img src="/list/bell.png" className="h-[40px] w-auto mr-6" />
