@@ -34,23 +34,23 @@ export default function HomePage() {
 
   return (
     <div>
-     <div className="flex justify-start items-center gap-2 -mt-20 ml-4">
+     <div className="flex justify-start items-center gap-2 -mt-7 ml-4">
            
      <p className="text-[28px] font-semibold"> Hi ! {userName}, </p>
      <p className="font-normal text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
 
-
-      <div className="relative flex items-center mt-7 mb-5">
-  <input
-    type="text"
-    className="w-[306px] h-[32px] pl-3 pr-10 text-sm font-normal rounded-full text-gray-800 border border-gray-300  placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
-  />
+<div className="relative flex items-center mt-7 mb-5 max-w-[306px]">
   <Search
     strokeWidth={2}
-    className="absolute right-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
+    className="absolute left-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
     onClick={() => console.log("Search clicked")}
   />
+  <input
+    type="text"
+    className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full text-gray-800 border border-gray-300 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
+  />
 </div>
+
 
     
 
