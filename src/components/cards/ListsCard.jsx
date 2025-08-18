@@ -1,9 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import React from "react";
+import { useNavigate } from "react-router";
 
 
 
-const ListsCard = () => {
+const ListsCard = ({setShowOpenList}) => {
+
+  const navigate = useNavigate();
 
  const data = [
   {
@@ -49,7 +52,11 @@ const ListsCard = () => {
     date: "15th Sep 2025",
   },
 ];
-
+  
+    const NavigateToOpen = () => {
+       setShowOpenList(true);
+    }
+   
   return (
     <div >
 
@@ -57,7 +64,8 @@ const ListsCard = () => {
       {data.map((item, idx) => (
         <div
           key={idx}
-          className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
+          onClick={NavigateToOpen}
+          className="border-[#e0d5ee] cursor-pointer border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
         >
           <div>
             <h1 className="text-[#4b5563] text-[13px] font-bold">
@@ -71,7 +79,7 @@ const ListsCard = () => {
           <div>
             <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px] text-[#4b5563] font-medium cursor-pointer">
               <p>View List</p>
-              <ArrowRight className="h-[14px] text-[#4b5563]" />
+              <ArrowRight className="h-[14px] text-customPurple" />
             </div>
           </div>
         </div>

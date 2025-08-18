@@ -72,7 +72,7 @@ const TeamsCard = () => {
           <div className="flex justify-end mr-4 -mt-[82px]">
             <img
               src="/list/arrow2.png"
-              className="h-[20px] w-auto rounded-full border"
+              className="h-[20px] w-auto rounded-full border border-customPurple"
             />
           </div>
         </div>

@@ -34,12 +34,13 @@ export default function HomePage() {
 
   return (
     <div>
-     <div className="flex justify-start items-center gap-2 -mt-7 ml-4">
-           
+     <div className="flex justify-between items-center gap-5 -mt-7 ml-4">
+
+     <div className="flex  items-center gap-1">      
      <p className="text-[28px] font-semibold"> Hi ! {userName}, </p>
      <p className="font-normal text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
 
-<div className="relative flex items-center mt-7 mb-5 max-w-[306px]">
+<div className="relative flex items-center mt-7 ml-10 mb-5 max-w-[306px]">
   <Search
     strokeWidth={2}
     className="absolute left-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
@@ -50,6 +51,11 @@ export default function HomePage() {
     className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full text-gray-800 border border-gray-300 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
   />
 </div>
+   </div>
+
+   <div >
+    <img src="/list/bell.png" className="h-[40px] w-auto" />
+   </div>
 
 
     
@@ -61,7 +67,7 @@ export default function HomePage() {
   {buttons.map((btn) => (
     <div
       key={btn.id}
-      className="flex justify-center items-center gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer"
+      className="flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer"
       onClick={btn.onClick}
     >
       <img src={btn.icon} alt={btn.label} className="w-[17px] h-auto" />
