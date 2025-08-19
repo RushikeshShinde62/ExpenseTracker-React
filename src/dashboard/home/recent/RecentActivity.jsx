@@ -3,10 +3,10 @@ import Btn1 from "../../../components/buttons/Btn1";
 
 const RecentActivity = () => {
   return (
-    <div className="flex justify-between gap-14 3xl:w-[1400px] p-5 ">
+    <div className="flex  flex-col justify-start   lg:flex-row lg:justify-between gap-14 3xl:w-[1400px] p-5 ">
       {/* Recent List */}
       <div>
-        <div className="flex justify-between items-center mb-3 ">
+        <div className="flex justify-between max-w-[568px] items-center mb-3 ">
           {" "}
           <h1 className="text-[16px] text-[#662caa] font-light">Recent List </h1>
           <button>
@@ -60,7 +60,7 @@ const RecentActivity = () => {
 
       {/* Recent Activity */}
       <div>
-        <div className="flex justify-between items-center mb-3">
+        <div className="flex justify-between  max-w-[628px] items-center mb-3">
           {" "}
           <h1 className="text-[16px] text-[#662caa] font-light">Recent Activity </h1>
           <button>

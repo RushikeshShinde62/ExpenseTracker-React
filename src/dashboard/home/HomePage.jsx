@@ -55,11 +55,11 @@ const buttons = [
 
   return (
     <div>
-     <div className="flex justify-between items-center gap-5 -mt-7 ml-4">
+     <div className="flex  justify-between items-center gap-5  -mt-7 ml-4">
 
      <div className="flex  items-center gap-1">      
-     <p className="text-[28px] font-semibold"> Hi ! {userName}, </p>
-     <p className="font-normal text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
+     <p className=" text-sm md:text-[28px] font-semibold"> Hi ! {userName}, </p>
+     <p className="font-normal text-sm  md:text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
 
 <div className="relative flex items-center mt-7 ml-10 mb-5 max-w-[306px]">
   <Search

@@ -55,7 +55,7 @@ const MainSideBar = () => {
 
   return (
     <div className="">
-    <div className="drawer lg:drawer-open min-h-screen">
+    <div className="drawer lg:drawer-open min-h-screen ">
   <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
 
   {/* MAIN CONTENT AREA */}

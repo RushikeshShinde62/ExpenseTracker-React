@@ -4,7 +4,7 @@ import ChartComponent from '../../../components/chart/ChartComponent'
 
 const PendingRefur = () => {
   return (
-    <div className='p-5 flex justify-between  mb-3'>
+    <div className='p-5 flex-col lg:flex-row flex justify-between  mb-3'>
             {/* Pending Reimbusment  */}
       <div>
         <div className="flex justify-between items-center mb-3 max-w-[567px]">
