@@ -3,18 +3,39 @@ import { supabase } from "../../supabase/SupaBaseClient";
 import {Search } from "lucide-react"
 import RecentActivity from "./recent/RecentActivity";
 import PendingRefur from "./recent/PendingRefur";
+import AllList from "./fourcompo/AllList";
+import CreateList from "./fourcompo/CreateList";
+import TeamsForDashBoard from "./fourcompo/TeamsForDashBoard";
+import Report from "./fourcompo/Report";
 
 export default function HomePage() {
   const [userName, setUserName] = useState("");
+  const [active, setActive] = useState("All List");
 
 
-  const buttons = [
-  { id: 1, label: "Create List", icon: "/home/list.png", onClick: () => console.log("Create List clicked") },
-  { id: 2, label: "All List", icon: "/sidebar/bullets.png", onClick: () => console.log("All List clicked") },
-  { id: 3, label: "Team", icon: "/home/team.png", onClick: () => console.log("Team clicked") },
-  { id: 4, label: "Report", icon: "/home/report.png", onClick: () => console.log("Report clicked") },
+const buttons = [
+  { id: 1, label: "Create List", icon: "/home/list.png", activeIcon: "/home/activecreate.png" },
+  { id: 2, label: "All List", icon: "/home/alllist.png", activeIcon: "/home/activealllist.png" },
+  { id: 3, label: "Team", icon: "/home/team.png", activeIcon: "/home/activeteam.png" },
+  { id: 4, label: "Report", icon: "/home/report.png", activeIcon: "/home/activereport.png" },
 ];
 
+
+
+  const renderComponent = () => {
+    switch (active) {
+      case "Create List":
+        return <CreateList />;
+      case "All List":
+        return <AllList />;
+      case "Team":
+        return <TeamsForDashBoard />;
+      case "Report":
+        return <Report />;
+      default:
+        return null;
+    }
+  };
  useEffect(() => {
   const fetchUser = async () => {
     const { data, error } = await supabase.auth.getUser();
@@ -63,25 +84,29 @@ export default function HomePage() {
      </div>
   
      
-     <div className="flex flex-row gap-3 mx-4">
+   <div className="flex flex-row gap-3 mx-4">
   {buttons.map((btn) => (
     <div
       key={btn.id}
-      className="flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer"
-      onClick={btn.onClick}
+      className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer ${
+        active === btn.label ? "bg-[#4b5563] text-white" : ""
+      }`}
+      onClick={() => setActive(btn.label)}
     >
-      <img src={btn.icon} alt={btn.label} className="w-[17px] h-auto" />
+      <img
+        src={active === btn.label ? btn.activeIcon : btn.icon}
+        alt={btn.label}
+        className="w-[17px] h-auto"
+      />
       <p>{btn.label}</p>
     </div>
   ))}
 </div>
 
-       {/* Recent List And  Activity  */}
- 
-        <RecentActivity/>
-       <div className="-mt-3">
-         <PendingRefur />
-       </div>
+
+      {/* component display */}
+      <div className="mt-4">{renderComponent()}</div>
+
     </div>
   );
 }

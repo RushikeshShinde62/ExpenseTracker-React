@@ -27,6 +27,15 @@ const MainSideBar = () => {
     fetchUser();
   }, []);
 
+
+    const menuItems = [
+  { id: "home", defaultIcon: "/sidebar/home.png", activeIcon: "/sidebar/activehome.png" },
+  { id: "bullets", defaultIcon: "/sidebar/bullets.png", activeIcon: "/sidebar/activebullets.png" },
+  { id: "teams", defaultIcon: "/sidebar/teams.png", activeIcon: "/sidebar/activeteams.png" },
+  { id: "notes", defaultIcon: "/sidebar/note.png", activeIcon: "/sidebar/note.png" },
+];
+
+
   const renderPage = () => {
     switch (activePage) {
       case "home":
@@ -75,34 +84,23 @@ const MainSideBar = () => {
       />
 
       {/* Menu items */}
-      <div className="flex flex-col justify-center items-center gap-7 mt-10">
-        <img
-          src="/sidebar/home.png"
-          onClick={() => setActivePage("home")}
-          className="h-[30px] w-auto cursor-pointer"
-        />
-        <img
-          src="/sidebar/bullets.png"
-          onClick={() => setActivePage("bullets")}
-          className="h-[30px] w-auto cursor-pointer"
-        />
-        <img
-          src="/sidebar/teams.png"
-          onClick={() => setActivePage("teams")}
-          className="h-[30px] w-auto cursor-pointer"
-        />
-        <img
-          src="/sidebar/note.png"
-          onClick={() => setActivePage("notes")}
-          className="h-[30px] w-auto cursor-pointer"
-        />
+    <div className="flex flex-col justify-center items-center gap-7 mt-10">
+  {menuItems.map((item) => (
+    <img
+      key={item.id}
+      src={activePage === item.id ? item.activeIcon : item.defaultIcon}
+      onClick={() => setActivePage(item.id)}
+      className="h-[30px] w-auto cursor-pointer"
+    />
+  ))}
 
-        {/* Profile pinned at bottom */}
-        <div className="absolute bottom-[100px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <img src="/sidebar/profile.png" className="h-[30px] w-auto " />
-          <p className="text-[12px]">{userName || "No User Name"}</p>
-        </div>
-      </div>
+  {/* Profile pinned at bottom */}
+  <div className="absolute bottom-[100px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+    <img src="/sidebar/profile.png" className="h-[30px] w-auto " />
+    <p className="text-[12px]">{userName || "...."}</p>
+  </div>
+</div>
+
     </ul>
   </div>
 </div>
