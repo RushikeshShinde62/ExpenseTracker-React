@@ -3,18 +3,39 @@ import { supabase } from "../../supabase/SupaBaseClient";
 import {Search } from "lucide-react"
 import RecentActivity from "./recent/RecentActivity";
 import PendingRefur from "./recent/PendingRefur";
+import AllList from "./fourcompo/AllList";
+import CreateList from "./fourcompo/CreateList";
+import TeamsForDashBoard from "./fourcompo/TeamsForDashBoard";
+import Report from "./fourcompo/Report";
 
 export default function HomePage() {
   const [userName, setUserName] = useState("");
+  const [active, setActive] = useState("All List");
 
 
-  const buttons = [
-  { id: 1, label: "Create List", icon: "/home/list.png", onClick: () => console.log("Create List clicked") },
-  { id: 2, label: "All List", icon: "/sidebar/bullets.png", onClick: () => console.log("All List clicked") },
-  { id: 3, label: "Team", icon: "/home/team.png", onClick: () => console.log("Team clicked") },
-  { id: 4, label: "Report", icon: "/home/report.png", onClick: () => console.log("Report clicked") },
+const buttons = [
+  { id: 1, label: "Create List", icon: "/home/list.png", activeIcon: "/home/activecreate.png" },
+  { id: 2, label: "All List", icon: "/home/alllist.png", activeIcon: "/home/activealllist.png" },
+  { id: 3, label: "Team", icon: "/home/team.png", activeIcon: "/home/activeteam.png" },
+  { id: 4, label: "Report", icon: "/home/report.png", activeIcon: "/home/activereport.png" },
 ];
 
+
+
+  const renderComponent = () => {
+    switch (active) {
+      case "Create List":
+        return <CreateList />;
+      case "All List":
+        return <AllList />;
+      case "Team":
+        return <TeamsForDashBoard />;
+      case "Report":
+        return <Report />;
+      default:
+        return null;
+    }
+  };
  useEffect(() => {
   const fetchUser = async () => {
     const { data, error } = await supabase.auth.getUser();
@@ -34,48 +55,58 @@ export default function HomePage() {
 
   return (
     <div>
-     <div className="flex justify-start items-center gap-2 -mt-20 ml-4">
-           
-     <p className="text-[28px] font-semibold"> Hi ! {userName}, </p>
-     <p className="font-normal text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
+     <div className="flex  justify-between items-center gap-5  -mt-7 ml-4">
 
+     <div className="flex  items-center gap-1">      
+     <p className=" text-sm md:text-[28px] font-semibold"> Hi ! {userName}, </p>
+     <p className="font-normal text-sm  md:text-[20px] text-customPurple mt-2">  how do we help you today ? </p>
 
-      <div className="relative flex items-center mt-7 mb-5">
-  <input
-    type="text"
-    className="w-[306px] h-[32px] pl-3 pr-10 text-sm font-normal rounded-full text-gray-800 border border-gray-300  placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
-  />
+<div className="relative flex items-center mt-7 ml-10 mb-5 max-w-[306px]">
   <Search
     strokeWidth={2}
-    className="absolute right-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
+    className="absolute left-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
     onClick={() => console.log("Search clicked")}
   />
+  <input
+    type="text"
+    className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full text-gray-800 border border-gray-300 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
+  />
 </div>
+   </div>
+
+   <div >
+    <img src="/list/bell.png" className="h-[40px] w-auto" />
+   </div>
+
 
     
 
      </div>
   
      
-     <div className="flex flex-row gap-3 mx-4">
+   <div className="flex flex-row gap-3 mx-4">
   {buttons.map((btn) => (
     <div
       key={btn.id}
-      className="flex justify-center items-center gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer"
-      onClick={btn.onClick}
+      className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer ${
+        active === btn.label ? "bg-[#4b5563] text-white" : ""
+      }`}
+      onClick={() => setActive(btn.label)}
     >
-      <img src={btn.icon} alt={btn.label} className="w-[17px] h-auto" />
+      <img
+        src={active === btn.label ? btn.activeIcon : btn.icon}
+        alt={btn.label}
+        className="w-[17px] h-auto"
+      />
       <p>{btn.label}</p>
     </div>
   ))}
 </div>
 
-       {/* Recent List And  Activity  */}
- 
-        <RecentActivity/>
-       <div className="-mt-3">
-         <PendingRefur />
-       </div>
+
+      {/* component display */}
+      <div className="mt-4">{renderComponent()}</div>
+
     </div>
   );
 }

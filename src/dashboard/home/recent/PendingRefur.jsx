@@ -4,12 +4,12 @@ import ChartComponent from '../../../components/chart/ChartComponent'
 
 const PendingRefur = () => {
   return (
-    <div className='p-5 flex justify-between  mb-3'>
+    <div className='p-5 flex-col lg:flex-row flex justify-between  mb-3'>
             {/* Pending Reimbusment  */}
       <div>
         <div className="flex justify-between items-center mb-3 max-w-[567px]">
           {" "}
-          <h1 className="text-[16px] font-medium">Pending Reimbusment  </h1>
+          <h1 className="text-[16px] text-[#662caa] font-light">Pending Reimbusment  </h1>
           <button>
             <Btn1 />
           </button>
@@ -20,7 +20,7 @@ const PendingRefur = () => {
             <table className="table border-2 border-[#e0d5ee] h-[319px] w-[567px]">
               {/* head */}
               <thead>
-                <tr className="bg-[#f5f5f5] text-[14px] font-semibold">
+                <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
                   <th>Name</th>
                   <th>Price</th>
                 </tr>
@@ -72,7 +72,7 @@ const PendingRefur = () => {
           {/* Expenses this weak */}
 
       <div >
-       <h1 className='text-[16px] font-medium text-[#4b5563] mb-3'>Expenses This Week</h1>    
+       <h1 className='text-[16px] text-[#662caa] font-light mb-3'>Expenses This Week</h1>    
         <div className="outer-box">
       <ChartComponent />
     </div>

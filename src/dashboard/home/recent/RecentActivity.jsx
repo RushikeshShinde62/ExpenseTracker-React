@@ -3,12 +3,12 @@ import Btn1 from "../../../components/buttons/Btn1";
 
 const RecentActivity = () => {
   return (
-    <div className="flex justify-between  3xl: w-[1400px] p-5 ">
+    <div className="flex  flex-col justify-start   lg:flex-row lg:justify-between gap-14 3xl:w-[1400px] p-5 ">
       {/* Recent List */}
       <div>
-        <div className="flex justify-between items-center mb-3 ">
+        <div className="flex justify-between max-w-[568px] items-center mb-3 ">
           {" "}
-          <h1 className="text-[16px] font-medium">Recent List </h1>
+          <h1 className="text-[16px] text-[#662caa] font-light">Recent List </h1>
           <button>
             <Btn1 />
           </button>
@@ -19,7 +19,7 @@ const RecentActivity = () => {
             <table className="table border-2 border-[#e0d5ee] h-[240px] w-[567px]">
               {/* head */}
               <thead>
-                <tr className="bg-[#f5f5f5] text-[14px] font-semibold">
+                <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
                   <th>Product Name</th>
                   <th>Price</th>
                 </tr>
@@ -60,9 +60,9 @@ const RecentActivity = () => {
 
       {/* Recent Activity */}
       <div>
-        <div className="flex justify-between items-center mb-3">
+        <div className="flex justify-between  max-w-[628px] items-center mb-3">
           {" "}
-          <h1 className="text-[16px] font-medium">Recent Activity </h1>
+          <h1 className="text-[16px] text-[#662caa] font-light">Recent Activity </h1>
           <button>
             <Btn1 />
           </button>
@@ -73,7 +73,7 @@ const RecentActivity = () => {
             <table className="table border-2 border-[#e0d5ee] w-[630px] h-[239px]">
               {/* head */}
               <thead>
-                <tr className="bg-[#f5f5f5] text-[14px] font-semibold">
+                <tr className="bg-[#f3eef8] text-[14px] font-semibold">
                   <th>12.00 pm</th>
                   <th>Harsh Logged Rs.1000/-  <br/>For “Cab” in “Channai Trip” List </th>
                 </tr>
