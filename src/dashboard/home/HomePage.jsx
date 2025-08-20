@@ -36,6 +36,8 @@ const buttons = [
         return null;
     }
   };
+
+  
  useEffect(() => {
   const fetchUser = async () => {
     const { data, error } = await supabase.auth.getUser();
@@ -54,7 +56,7 @@ const buttons = [
 }, []);
 
   return (
-    <div>
+    <div className="">
      <div className="flex  justify-between items-center gap-5  -mt-7 ml-4">
 
      <div className="flex  items-center gap-1">      

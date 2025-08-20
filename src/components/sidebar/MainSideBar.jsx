@@ -5,6 +5,7 @@ import HomePage from "../../dashboard/home/HomePage";
 import Bullets from "../../dashboard/home/Bullets";
 import Note from "../../dashboard/home/Note";
 import Teams from "../../dashboard/home/Teams";
+import OpenTeamDetail from "../../dashboard/home/teams/OpenTeamDetail";
 
 const MainSideBar = () => {
   const [userName, setUserName] = useState("");
@@ -48,6 +49,7 @@ const MainSideBar = () => {
         return <Note />;
       case "profile":
         return <ProfilePage />;
+  
       default:
         return <HomePage />;
     }
@@ -59,13 +61,13 @@ const MainSideBar = () => {
   <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
 
   {/* MAIN CONTENT AREA */}
-  <div className="drawer-content flex flex-col p-6 w-full">
+  <div className="drawer-content flex flex-col  p-6 w-full">
     {/* Mobile toggle */}
     <label
       htmlFor="my-drawer-2"
-      className="bg-customPurple rounded-md p-2 ml-2 mt-2 cursor-pointer max-w-[50px] text-center justify-center flex z-20 text-white drawer-button lg:hidden"
+      className="bg-customPurple rounded-md p-2 absolute  mt-7 cursor-pointer max-w-[50px] text-center justify-center flex z-20 text-white drawer-button lg:hidden"
     >
-      <Menu />
+      <Menu /> 
     </label>
 
     {/* Render the active page here */}

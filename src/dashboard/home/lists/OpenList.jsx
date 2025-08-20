@@ -59,6 +59,8 @@ const OpenList = () => {
 
            </div>
 
+           {/* Purple Line  */}
+
              <div className='max-w-full mx-4 mt-3 bg-[#cfbee3] h-[1px]'></div>
            
              {/* Date ,Category , Ammount ,Logged By */}
