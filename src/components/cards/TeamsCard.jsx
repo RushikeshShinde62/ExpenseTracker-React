@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useState } from "react";
+import { useNavigate } from "react-router";
+import OpenTeamDetail from "../../dashboard/home/teams/OpenTeamDetail";
 
-const TeamsCard = () => {
+const TeamsCard = ({NavigateToDetails} ) => {
+
 
     const profiles = [
   {
@@ -53,13 +56,19 @@ const TeamsCard = () => {
   },
 ];
 
+ 
+    
+   
+ 
   return (
     <div>
+       
       <div className="flex flex-wrap gap-10">
       {profiles.map((profile, index) => (
         <div
           key={index}
-          className="border border-[#e0d5ee] h-[100px] w-[291px] bg-white rounded-[10px]"
+          onClick={NavigateToDetails}
+          className="border border-[#e0d5ee] cursor-pointer h-[100px] w-[291px] bg-white rounded-[10px]"
         >
           <div className="p-4 flex gap-4">
             <img src={profile.img} className="h-[40px] w-auto" />
@@ -78,6 +87,9 @@ const TeamsCard = () => {
         </div>
       ))}
     </div>
+      
+
+         
     </div>
   );
 };

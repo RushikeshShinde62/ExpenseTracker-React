@@ -11,6 +11,7 @@ import ResetEmail from "./pages/password/ResetEmail";
 import HomePage from "./dashboard/home/HomePage";
 import MainSideBar from "./components/sidebar/MainSideBar";
 import OpenList from "./dashboard/home/lists/OpenList";
+import OpenTeamDetail from "./dashboard/home/teams/OpenTeamDetail";
 
 const App = () => {
   return (
@@ -30,7 +31,8 @@ const App = () => {
         <Route path="/home" element={<HomePage />} />
         <Route path="/dashboard" element={<MainSideBar />} />
         <Route path="/openList" element={<OpenList />} />
-        
+        <Route path="/openTeam" element={<OpenTeamDetail />} />
+         
       </Route>
     </Routes>
   </BrowserRouter>

@@ -36,7 +36,7 @@ const Bullets = () => {
 
        {/* HeaderBar */}
 
-      <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white w-[calc(100vw-70px)] ">
+      <div className="flex justify-between   -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)] ">
         <div className="flex gap-3 mx-11 mt-1 text-[15px] ">
           <p className="font-normal ">Home</p>
           <img
