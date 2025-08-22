@@ -3,13 +3,18 @@ import { Search } from "lucide-react";
 import TeamsCard from "../../components/cards/TeamsCard";
 import OpenTeamDetail from "./teams/OpenTeamDetail";
 
-const Teams = () => {
+const Teams = ({setActivePage}) => {
  
     const [displayDetail ,setDisplayDetail] = useState(false);
 
     const NavigateToDetails = () => {
      setDisplayDetail(true);
     }
+
+    const NaviagteBacktoTeams = () =>{
+      setDisplayDetail(false);
+    }
+
 
   return (
     <div>
@@ -21,7 +26,9 @@ const Teams = () => {
 
       <div className="flex justify-between  -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)] ">
         <div className="flex gap-3 mx-11 mt-1 text-[15px] ">
-          <p className="font-normal ">Home</p>
+          <p 
+          onClick={() => setActivePage("home")}
+          className="font-normal cursor-pointer ">Home</p>
           <img
             src="/list/arrow.png"
             className="h-[11px] w-auto mt-2"
@@ -62,7 +69,10 @@ const Teams = () => {
            
            {displayDetail && (
             <div>
-              <OpenTeamDetail/>
+              <OpenTeamDetail 
+               NaviagteBacktoTeams={NaviagteBacktoTeams}
+               setActivePage={setActivePage}
+              />
               </div>
            )}
             

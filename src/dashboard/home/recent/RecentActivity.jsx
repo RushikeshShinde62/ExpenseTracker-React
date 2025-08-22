@@ -73,33 +73,39 @@ const RecentActivity = () => {
             <table className="table border-2 border-[#e0d5ee] w-[630px] h-[239px]">
               {/* head */}
               <thead>
-                <tr className="bg-[#f3eef8] text-[14px] font-semibold">
-                  <th>12.00 pm</th>
-                  <th>Harsh Logged Rs.1000/-  <br/>For “Cab” in “Channai Trip” List </th>
-                </tr>
+                
               </thead>
-              <tbody className="bg-white">
+              <tbody className="bg-white font-normal text-[#4b5563]">
                 {/* row 1 */}
                 <tr>
                   <td>12.00 pm</td>
-                  <td>Harsh Logged Rs.1000/-  <br/>For “Cab” in “Channai Trip” List</td>
+                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
+                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
+                </tr>
+                <tr>
+                  <td>12.00 pm</td>
+                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
+                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
                 </tr>
                 {/* row 2 */}
                 <tr>
-              <td>12.00 pm</td>
-                  <td>Harsh Logged Rs.1000/-  <br/>For “Cab” in “Channai Trip” List</td>
-   </tr>
+                  <td>12.00 pm</td>
+                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
+                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
+                </tr>
                 {/* row 3 */}
-                <tr>
-                <td>12.00 pm</td>
-                  <td>Harsh Logged Rs.1000/-  <br/>For “Cab” in “Channai Trip” List</td>
-    </tr>
+               <tr>
+                  <td>12.00 pm</td>
+                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
+                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
+                </tr>
                 {/* row 4 */}
-
-                <tr>
-              <td>12.00 pm</td>
-                  <td>Harsh Logged Rs.1000/-  <br/>For “Cab” in “Channai Trip” List</td>
-      </tr>
+ 
+              <tr>
+                  <td>12.00 pm</td>
+                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
+                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
+                </tr>
 
                
               </tbody>
