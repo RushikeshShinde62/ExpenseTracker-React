@@ -4,7 +4,7 @@ import ListsCard from '../../components/cards/ListsCard'
 import ClosedCard from '../../components/cards/ClosedCard'
 import OpenList from "../../dashboard/home/lists/OpenList"
 
-const Bullets = () => {
+const Bullets = ({setActivePage}) => {
 
    const [showmenu ,setShowMenu] = useState();
    const [showOpenList ,setShowOpenList] =useState(false);
@@ -14,6 +14,12 @@ const Bullets = () => {
  const toggleMenu = () => {
     setShowMenu((prev) => !prev);
   };
+
+
+  const handleListclick = () => {
+    setShowOpenList(false);
+  }
+
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -38,7 +44,10 @@ const Bullets = () => {
 
       <div className="flex justify-between   -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)] ">
         <div className="flex gap-3 mx-11 mt-1 text-[15px] ">
-          <p className="font-normal ">Home</p>
+          <p
+           onClick={() => setActivePage("home")}
+
+          className="font-normal cursor-pointer">Home</p>
           <img
             src="/list/arrow.png"
             className="h-[11px] w-auto mt-2"
@@ -148,7 +157,11 @@ const Bullets = () => {
            {showOpenList && ( 
   
             <div>
-                  <OpenList/>
+                  <OpenList 
+                   
+                    handleListclick={ handleListclick}
+                    setActivePage={setActivePage}
+                  />
               </div>
 
            )}
