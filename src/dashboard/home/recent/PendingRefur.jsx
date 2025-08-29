@@ -81,26 +81,38 @@ const PendingRefur = () => {
                 </tr>
               </thead>
               <tbody className="bg-white">
-                {loading ? (
-                  <tr>
-                    <td colSpan="2" className="text-center text-gray-500">Loading...</td>
-                  </tr>
-                ) : logs.length > 0 ? (
-                  logs.map((log) => (
-                    <tr key={log.id}>
-                      <td>
-                        {log.username} <br />
-                        “{log.listName}” List
-                      </td>
-                      <td>Rs.{log.amount}</td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="2" className="text-center text-gray-500">No reimbursements found</td>
-                  </tr>
-                )}
-              </tbody>
+  {loading ? (
+    <tr>
+      <td colSpan="2" className="text-center text-gray-500">Loading...</td>
+    </tr>
+  ) : logs.length > 0 ? (
+    [...logs, ...Array(Math.max(0, 5 - logs.length)).fill(null)].map((log, index) =>
+      log ? (
+        <tr key={log.id}>
+          <td>
+            {log.username} <br />
+            “{log.listName}” List
+          </td>
+          <td>Rs.{log.amount}</td>
+        </tr>
+      ) : (
+        <tr key={`empty-${index}`}>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+        </tr>
+      )
+    )
+  ) : (
+    [...Array(5)].map((_, i) => (
+      <tr key={`empty-${i}`}>
+        <td colSpan="2" className="text-center text-gray-500">
+          {i === 0 ? "No reimbursements found" : ""}
+        </td>
+      </tr>
+    ))
+  )}
+</tbody>
+
             </table>
           </div>
         </div>

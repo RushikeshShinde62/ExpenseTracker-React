@@ -15,14 +15,40 @@ const RecentActivity = () => {
 
   // Fetch Expenses
   const fetchExpenses = async () => {
-    const { data, error } = await supabase.from("expenses").select("id, amount, details").order("created_at", { ascending: false });
+  try {
+    // ✅ Get the logged-in user
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError) {
+      console.error("Error fetching user:", userError.message);
+      return;
+    }
+
+    if (!user) {
+      console.error("No authenticated user found");
+      setExpenses([]); // clear state if no user
+      return;
+    }
+
+    // ✅ Fetch only expenses for the logged-in user
+    const { data, error } = await supabase
+      .from("lists")
+      .select("id, name, total")
+      .eq("user_id", user.id) // filter by user_id
+      .order("created_at", { ascending: false });
 
     if (error) {
       console.error("Error fetching expenses:", error.message);
     } else {
       setExpenses(data || []);
     }
-  };
+  } catch (err) {
+    console.error("Unexpected error fetching expenses:", err);
+  }
+};
 
   // Fetch Recent Activity
   // More efficient approach with a single query using JOIN:
@@ -102,32 +128,42 @@ const fetchRecentActivity = async () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="table border-2 border-[#e0d5ee] h-[240px] w-[567px]">
+            <table className="table border-2 border-[#e0d5ee] w-[567px]">
               <thead>
                 <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
                   <th>Recent List</th>
-                  
+                  <th>Price</th>
                 </tr>
               </thead>
               <tbody className="bg-white">
-                {expenses.length > 0 ? (
-                  expenses.map((expense) => (
-                    <tr key={expense.id}>
-                      <td>{expense.details}</td>
-                      
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="2" className="text-center text-gray-500">
-                      No expenses found
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
+               {expenses.length > 0 ? (
+                  [...expenses, ...Array(Math.max(0, 5 - expenses.length)).fill(null)].map(
+                    (expense, index) =>
+                      expense ? (
+                        <tr key={expense.id}>
+                          <td>{expense.name}</td>
+                          <td>{expense.total}</td>
+                        </tr>
+                      ) : (
+                        <tr key={`empty-${index}`}>
+                          <td>&nbsp;</td>
+                          <td>&nbsp;</td>
+                        </tr>
+                      )
+                    )
+                  ) : (
+                   [...Array(4)].map((_, i) => (
+                     <tr key={`empty-${i}`}>
+                       <td colSpan="2" className="text-center text-gray-500">
+                         {i === 0 ? "No expenses found" : ""}
+                       </td>
+                     </tr>
+                   ))
+                 )}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
 
         {/* Recent Activity */}
         <div>
@@ -153,24 +189,33 @@ const fetchRecentActivity = async () => {
                     </td>
                   </tr>
                 ) : expenseLogs.length > 0 ? (
-                  expenseLogs.map((log) => (
-                    <tr key={log.id}>
-                      <td className="text-[13px] font-medium">{log.time}</td>
-                      <td className="text-[13px]">
-                        {log.mainMessage}
-                        {log.subMessage}
+                  [...expenseLogs, ...Array(Math.max(0, 4 - expenseLogs.length)).fill(null)].map(
+                    (log, index) =>
+                      log ? (
+                        <tr key={log.id}>
+                          <td className="text-[13px] font-medium">{log.time}</td>
+                          <td className="text-[13px]">
+                            {log.mainMessage}{log.subMessage}
+                          </td>
+                        </tr>
+                      ) : (
+                        <tr key={`empty-${index}`}>
+                          <td>&nbsp;</td>
+                          <td>&nbsp;</td>
+                        </tr>
+                      )
+                  )
+                ) : (
+                  [...Array(5)].map((_, i) => (
+                    <tr key={`empty-${i}`}>
+                      <td colSpan={2} className="text-center text-gray-500 h-[200px]">
+                        {i === 0 ? "No recent activity found" : ""}
                       </td>
                     </tr>
                   ))
-                ) : (
-                  <tr>
-                    <td colSpan={2} className="text-center text-gray-500 h-[200px]">
-                      No recent activity found
-                    </td>
-                  </tr>
                 )}
-
               </tbody>
+
             </table>
           </div>
         </div>
