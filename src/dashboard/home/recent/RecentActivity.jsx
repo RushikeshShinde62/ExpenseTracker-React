@@ -15,7 +15,7 @@ const RecentActivity = () => {
 
   // Fetch Expenses
   const fetchExpenses = async () => {
-    const { data, error } = await supabase.from("expenses").select("id, amount, details");
+    const { data, error } = await supabase.from("expenses").select("id, amount, details").order("created_at", { ascending: false });
 
     if (error) {
       console.error("Error fetching expenses:", error.message);
@@ -105,8 +105,8 @@ const fetchRecentActivity = async () => {
             <table className="table border-2 border-[#e0d5ee] h-[240px] w-[567px]">
               <thead>
                 <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
-                  <th>Product Name</th>
-                  <th>Price</th>
+                  <th>Recent List</th>
+                  
                 </tr>
               </thead>
               <tbody className="bg-white">
@@ -114,7 +114,7 @@ const fetchRecentActivity = async () => {
                   expenses.map((expense) => (
                     <tr key={expense.id}>
                       <td>{expense.details}</td>
-                      <td>Rs.{expense.amount}</td>
+                      
                     </tr>
                   ))
                 ) : (
@@ -137,7 +137,7 @@ const fetchRecentActivity = async () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="table border-2 border-[#e0d5ee] w-[630px] h-[239px]">
+            <table className="table table-fixed border-2 border-[#e0d5ee] w-[630px]">
               <thead>
                 <tr className="bg-[#f3eef8] text-[14px] font-semibold">
                   <th>Time</th>
