@@ -1,119 +1,181 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { supabase } from "/01 MY DATA/kritrim/New folder (2)/vyay-frontend/src/supabase/SupaBaseClient"; 
 import Btn1 from "../../../components/buttons/Btn1";
 
 const RecentActivity = () => {
-  return (
-    <div className="flex  flex-col justify-start   lg:flex-row lg:justify-between gap-14 3xl:w-[1400px] p-5 ">
-      {/* Recent List */}
-      <div>
-        <div className="flex justify-between max-w-[568px] items-center mb-3 ">
-          {" "}
-          <h1 className="text-[16px] text-[#662caa] font-light">Recent List </h1>
-          <button>
-            <Btn1 />
-          </button>
-        </div>
+  const [expenses, setExpenses] = useState([]);
+  const [expenseLogs, setExpenseLogs] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-        <div>
-          <div className="overflow-x-auto ">
+  // UseEffect for calling functions
+  useEffect(() => {
+    fetchExpenses();
+    fetchRecentActivity();
+  }, []);
+
+  // Fetch Expenses
+  const fetchExpenses = async () => {
+    const { data, error } = await supabase.from("expenses").select("id, amount, details").order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Error fetching expenses:", error.message);
+    } else {
+      setExpenses(data || []);
+    }
+  };
+
+  // Fetch Recent Activity
+  // More efficient approach with a single query using JOIN:
+
+const fetchRecentActivity = async () => {
+  try {
+    setLoading(true);
+
+    // Single query with JOIN to get expenses and profiles data
+    const { data: expenses, error } = await supabase
+      .from("expenses")
+      .select(`
+        id, 
+        amount, 
+        details, 
+        list_name, 
+        created_at,
+        user_id
+        )
+      `)
+      .order("created_at", { ascending: false });
+
+      const { data: profiles } = await supabase.from("profiles").select("*");
+
+    if (error) {
+      console.error("Error fetching expenses:", error.message);
+      return;
+    }
+
+    // Format logs with usernames from profiles
+    const formattedLogs = expenses.map((expense) => {
+  const createdAt = new Date(expense.created_at);
+  const timeString = createdAt
+    .toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZone: "Asia/Kolkata",
+    })
+    .replace(":", ".");
+
+  // 🔑 Find the matching profile for this expense.user_id
+  const profile = profiles.find((p) => p.user_id === expense.user_id);
+
+    if (!profile) {
+      // no matching profile → skip this expense
+      return null;
+    }
+
+    return {
+      id: expense.id,
+      time: timeString,
+      mainMessage: `${profile.username} logged Rs.${expense.amount}/-`,
+      subMessage: ` For "${expense.details || "Expense"}" in "${expense.list_name || "Default"}" list`,
+    };
+  }).filter((log) => log !== null);
+
+
+
+    setExpenseLogs(formattedLogs);
+  } catch (err) {
+    console.error("Error fetching expenses:", err);
+  } finally {
+    console.log("Fetch complete");
+    setLoading(false);
+  }
+};
+
+  return (
+    <>
+      <div className="flex flex-col justify-start lg:flex-row lg:justify-between gap-14 3xl:w-[1400px] p-5">
+        {/* Recent List */}
+        <div> 
+          <div className="flex justify-between max-w-[568px] items-center mb-3">
+            <h1 className="text-[16px] text-[#662caa] font-light">Recent List</h1>
+            <Btn1 />
+          </div>
+
+          <div className="overflow-x-auto">
             <table className="table border-2 border-[#e0d5ee] h-[240px] w-[567px]">
-              {/* head */}
               <thead>
                 <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
-                  <th>Product Name</th>
-                  <th>Price</th>
+                  <th>Recent List</th>
+                  
                 </tr>
               </thead>
               <tbody className="bg-white">
-                {/* row 1 */}
-                <tr>
-                  <td>Product 1</td>
-                  <td>Rs.1000</td>
-                </tr>
-                {/* row 2 */}
-                <tr>
-                  <td>Product 2</td>
-                  <td>Rs.2000</td>
-                </tr>
-                {/* row 3 */}
-                <tr>
-                  <td>Product 3</td>
-                  <td>Rs.3000</td>
-                </tr>
-                {/* row 4 */}
-
-                <tr>
-                  <td>Product 4</td>
-                  <td>Rs.4000</td>
-                </tr>
-                {/* row 5 */}
-
-                <tr>
-                  <td>Product 5</td>
-                  <td>Rs.5000</td>
-                </tr>
+                {expenses.length > 0 ? (
+                  expenses.map((expense) => (
+                    <tr key={expense.id}>
+                      <td>{expense.details}</td>
+                      
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="2" className="text-center text-gray-500">
+                      No expenses found
+                    </td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>
         </div>
-      </div>
 
-      {/* Recent Activity */}
-      <div>
-        <div className="flex justify-between  max-w-[628px] items-center mb-3">
-          {" "}
-          <h1 className="text-[16px] text-[#662caa] font-light">Recent Activity </h1>
-          <button>
-            <Btn1 />
-          </button>
-        </div>
-
+        {/* Recent Activity */}
         <div>
-          <div className="overflow-x-auto">
-            <table className="table border-2 border-[#e0d5ee] w-[630px] h-[239px]">
-              {/* head */}
-              <thead>
-                
-              </thead>
-              <tbody className="bg-white font-normal text-[#4b5563]">
-                {/* row 1 */}
-                <tr>
-                  <td>12.00 pm</td>
-                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
-                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
-                </tr>
-                <tr>
-                  <td>12.00 pm</td>
-                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
-                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
-                </tr>
-                {/* row 2 */}
-                <tr>
-                  <td>12.00 pm</td>
-                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
-                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
-                </tr>
-                {/* row 3 */}
-               <tr>
-                  <td>12.00 pm</td>
-                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
-                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
-                </tr>
-                {/* row 4 */}
- 
-              <tr>
-                  <td>12.00 pm</td>
-                  <td ><p className="flex gap-2 "> <p>Harsh Logged </p> <p className="text-customPurple"> Rs.1000/- </p> </p>
-                   For <span className="font-semibold"> “Cab” </span> in <span className="font-semibold">“Channai Trip” </span> List</td>
-                </tr>
+          <div className="flex justify-between max-w-[628px] items-center mb-3">
+            <h1 className="text-[16px] text-[#662caa] font-light">Recent Activity</h1>
+            <Btn1 />
+          </div>
 
-               
+          <div className="overflow-x-auto">
+            <table className="table table-fixed border-2 border-[#e0d5ee] w-[630px]">
+              <thead>
+
+                <tr className="bg-[#f3eef8] text-[14px] font-semibold">
+                  <th>Time</th>
+                  <th>Activity</th>
+                </tr>
+              </thead>
+              <tbody className="bg-white">
+                {loading ? (
+                  <tr>
+                    <td colSpan={2} className="text-center text-gray-500 h-[200px]">
+                      Loading...
+                    </td>
+                  </tr>
+                ) : expenseLogs.length > 0 ? (
+                  expenseLogs.map((log) => (
+                    <tr key={log.id}>
+                      <td className="text-[13px] font-medium">{log.time}</td>
+                      <td className="text-[13px]">
+                        {log.mainMessage}
+                        {log.subMessage}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan={2} className="text-center text-gray-500 h-[200px]">
+                      No recent activity found
+                    </td>
+                  </tr>
+                )}
+
               </tbody>
             </table>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
