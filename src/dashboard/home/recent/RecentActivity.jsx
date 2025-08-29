@@ -139,6 +139,7 @@ const fetchRecentActivity = async () => {
           <div className="overflow-x-auto">
             <table className="table table-fixed border-2 border-[#e0d5ee] w-[630px]">
               <thead>
+
                 <tr className="bg-[#f3eef8] text-[14px] font-semibold">
                   <th>Time</th>
                   <th>Activity</th>
@@ -168,6 +169,7 @@ const fetchRecentActivity = async () => {
                     </td>
                   </tr>
                 )}
+
               </tbody>
             </table>
           </div>

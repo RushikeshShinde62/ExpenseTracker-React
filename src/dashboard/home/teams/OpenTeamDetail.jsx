@@ -2,7 +2,7 @@ import React from 'react'
 import MainSideBar from '../../../components/sidebar/MainSideBar'
 import TeamsPageTables from './TeamsPageTables'
 
-const OpenTeamDetail = () => {
+const OpenTeamDetail = ({NaviagteBacktoTeams ,setActivePage}) => {
   return (
     <div>
        
@@ -10,13 +10,17 @@ const OpenTeamDetail = () => {
 
       <div className="flex justify-between   -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)] ">
         <div className="flex gap-3 mx-11 mt-1 text-[15px] ">
-          <p className="font-normal ">Home</p>
+          <p 
+           onClick={() => setActivePage("home")}
+          className="font-normal cursor-pointer ">Home</p>
           <img
             src="/list/arrow.png"
             className="h-[11px] w-auto mt-1"
             alt="arrow"
           />
-          <p className="font-normal">Teams</p>
+          <p
+           onClick={NaviagteBacktoTeams}
+          className="font-normal cursor-pointer">Teams</p>
            <img
             src="/list/arrow.png"
             className="h-[11px] w-auto mt-1"

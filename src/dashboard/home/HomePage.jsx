@@ -14,10 +14,10 @@ export default function HomePage() {
 
 
 const buttons = [
-  { id: 1, label: "Create List", icon: "/home/list.png", activeIcon: "/home/activecreate.png" },
-  { id: 2, label: "All List", icon: "/home/alllist.png", activeIcon: "/home/activealllist.png" },
-  { id: 3, label: "Team", icon: "/home/team.png", activeIcon: "/home/activeteam.png" },
-  { id: 4, label: "Report", icon: "/home/report.png", activeIcon: "/home/activereport.png" },
+  { id: 1, label: "Create List", icon: "/home/list.png", activeIcon: "/home/list.png" },
+  { id: 2, label: "All List", icon: "/home/alllist.png", activeIcon: "/home/alllist.png" },
+  { id: 3, label: "Team", icon: "/home/team.png", activeIcon: "/home/team.png" },
+  { id: 4, label: "Report", icon: "/home/report.png", activeIcon: "/home/report.png" },
 ];
 
 
@@ -91,7 +91,7 @@ const buttons = [
     <div
       key={btn.id}
       className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer ${
-        active === btn.label ? "bg-[#4b5563] text-white" : ""
+        active === btn.label ? "" : ""
       }`}
       onClick={() => setActive(btn.label)}
     >

@@ -1,7 +1,7 @@
 import React from 'react'
 import MainSideBar from '../../../components/sidebar/MainSideBar'
 
-const OpenList = () => {
+const OpenList = ({ handleListclick ,setActivePage}) => {
   return (
     <div>
 
@@ -9,13 +9,17 @@ const OpenList = () => {
 
       <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white w-[calc(100vw-70px)] ">
         <div className="flex gap-3 mx-11 mt-1 text-[15px] ">
-          <p className="font-normal ">Home</p>
+          <p
+           onClick={() => setActivePage("home")}
+          className="font-normal cursor-pointer ">Home</p>
           <img
             src="/list/arrow.png"
             className="h-[11px] w-auto mt-2"
             alt="arrow"
           />
-          <p className="font-semibold text-[#4b5563]">Lists</p>
+          <p 
+           onClick={ handleListclick}
+          className="font-semibold text-[#4b5563] cursor-pointer">Lists</p>
            <img
             src="/list/arrow.png"
             className="h-[11px] w-auto mt-2"
@@ -34,7 +38,7 @@ const OpenList = () => {
          <div className='flex gap-3 items-center p-4'>
           <h1 className='text-[28px] font-semibold'>Channai Trip -  </h1>  
           {/* Status */}
-             <p className='bg-[#e7eef8] text-[#4585de] w-[110px] h-[30px] text-center  rounded-md text-[18px] font-medium'>Active</p>
+             <p className='bg-[#e4dbee] text-customPurple w-[110px] h-[30px] text-center  rounded-md text-[18px] font-medium'>Active</p>
          </div>
            
            <div className='flex items-center gap-20 p-4'>
