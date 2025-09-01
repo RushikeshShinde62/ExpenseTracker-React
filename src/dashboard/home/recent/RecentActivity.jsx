@@ -150,7 +150,7 @@ const RecentActivity = () => {
 
           <div className="overflow-x-auto">
             {/* <div className="max-h-[280px] overflow-y-auto"> */}
-              <table className="table border-2 border-[#e0d5ee] w-[647px]">
+              <table className="table border-2 border-[#e0d5ee] w-[647px] h-[287px]">
                 <thead>
                   <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
                     <th className="text-left">Recent List</th>
@@ -217,7 +217,7 @@ const RecentActivity = () => {
                       (log, index) =>
                         log ? (
                           <tr key={log.id} className="text-sm border border-[#e0d5ee]">
-                            <td className="px-4 py-2 text-[13px] font-medium">{log.time}</td>
+                            <td className="px-4 py-2 text-[13px] font-medium">{log.time} <br /> &nbsp;</td>
                             <td className="px-4 py-2 text-[13px]">
                               {log.mainMessage}
                               <br />
