@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { supabase } from "../../supabase/SupaBaseClient";
+import { supabase } from "@/supabase/SupaBaseClient";
 
 
 export default function ResetEmail() {

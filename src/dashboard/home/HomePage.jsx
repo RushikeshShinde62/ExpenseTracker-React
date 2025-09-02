@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../../supabase/SupaBaseClient";
+import { supabase } from "@/supabase/SupaBaseClient";
 import {Search } from "lucide-react"
 import RecentActivity from "./recent/RecentActivity";
 import PendingRefur from "./recent/PendingRefur";

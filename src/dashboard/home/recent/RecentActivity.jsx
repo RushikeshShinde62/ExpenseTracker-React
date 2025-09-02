@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { supabase } from "/01 MY DATA/kritrim/New folder (2)/vyay-frontend/src/supabase/SupaBaseClient"; 
+import { supabase } from "@/supabase/SupaBaseClient";
 import Btn1 from "../../../components/buttons/Btn1";
 import Skeleton from 'react-loading-skeleton'
 import 'react-loading-skeleton/dist/skeleton.css'

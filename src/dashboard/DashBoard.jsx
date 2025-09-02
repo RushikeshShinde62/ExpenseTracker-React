@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../supabase/SupaBaseClient';
+import { supabase } from "@/supabase/SupaBaseClient";
 import HomePage from './home/HomePage';
 import MainSideBar from '../components/sidebar/MainSideBar';
 
