@@ -159,10 +159,10 @@ const RecentActivity = () => {
                 </thead>
                 <tbody className="bg-white">
                   {expenses.length > 0 ? (
-                    [...expenses, ...Array(Math.max(0, 5 - expenses.length)).fill(null)].map(
+                    [...expenses.slice(0, 5), ...Array(Math.max(0, 5 - expenses.length)).fill(null)].map(
                       (expense, index) =>
                         expense ? (
-                          <tr key={expense.id} >
+                          <tr key={expense.id}>
                             <td className="text-left">{expense.name}</td>
                             <td className="text-right">Rs.{expense.total}</td>
                           </tr>
@@ -174,7 +174,7 @@ const RecentActivity = () => {
                         )
                     )
                   ) : (
-                    [...Array(4)].map((_, i) => (
+                    [...Array(5)].map((_, i) => (
                       <tr key={`empty-${i}`}>
                         <td className="text-center text-gray-500 px-4 py-2">
                           <Skeleton height={21} />
@@ -185,6 +185,7 @@ const RecentActivity = () => {
                       </tr>
                     ))
                   )}
+                  
                 </tbody>
               </table>
             {/* </div> */}
