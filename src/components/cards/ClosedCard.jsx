@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { supabase } from "/01 MY DATA/kritrim/New folder (2)/vyay-frontend/src/supabase/SupaBaseClient"; 
+import { supabase } from "@/supabase/SupaBaseClient";
 
 const ClosedCard = () => {
   const [lists, setLists] = useState([]);

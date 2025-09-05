@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { supabase } from "/01 MY DATA/kritrim/New folder (2)/vyay-frontend/src/supabase/SupaBaseClient"; 
+import { supabase } from "@/supabase/SupaBaseClient";
 
-const ListsCard = ({ setShowOpenList }) => {
+// ✅ Accept only one prop: onListClick
+const ListsCard = ({ onListClick }) => {
   const [lists, setLists] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -32,10 +33,6 @@ const ListsCard = ({ setShowOpenList }) => {
     loadData();
   }, []);
 
-  const NavigateToOpen = () => {
-    setShowOpenList(true);
-  };
-
   return (
     <div>
       {/* ================= Lists Section ================= */}
@@ -47,11 +44,14 @@ const ListsCard = ({ setShowOpenList }) => {
           <p className="text-sm text-gray-500">No lists available.</p>
         ) : (
           lists.map((list) => (
+            
             <div
               key={list.id}
-              onClick={NavigateToOpen}
+              // {/* ✅ just call the parent handler */}
+              onClick={() => onListClick(list.id)}   
               className="border-[#e0d5ee] cursor-pointer border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
             >
+              
               <div>
                 <h1 className="text-[#4b5563] text-[13px] font-bold">
                   {list.name}

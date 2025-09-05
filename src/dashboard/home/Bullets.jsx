@@ -3,11 +3,12 @@ import React, { useRef, useState, useEffect } from 'react'
 import ListsCard from '../../components/cards/ListsCard'
 import ClosedCard from '../../components/cards/ClosedCard'
 import OpenList from "../../dashboard/home/lists/OpenList"
-import { supabase } from "/01 MY DATA/kritrim/New folder (2)/vyay-frontend/src/supabase/SupaBaseClient"; 
+import { supabase } from "@/supabase/SupaBaseClient";
 
 const Bullets = ({ setActivePage }) => {
   const [showmenu, setShowMenu] = useState();
   const [showOpenList, setShowOpenList] = useState(false);
+  const [selectedListId, setSelectedListId] = useState(null); // ✅ NEW state
   const [activeCount, setActiveCount] = useState(0);
   const [totalCash, setTotalCash] = useState(0);
 
@@ -17,8 +18,9 @@ const Bullets = ({ setActivePage }) => {
     setShowMenu((prev) => !prev);
   };
 
-  const handleListclick = () => {
-    setShowOpenList(false);
+  const handleListClick = (listId) => {
+    setSelectedListId(listId);   // ✅ save clicked list ID
+    setShowOpenList(true);       // ✅ open the detail view
   };
 
   useEffect(() => {
@@ -166,7 +168,7 @@ const Bullets = ({ setActivePage }) => {
           )}
 
           {/* Active Cash  */}
-          <ListsCard setShowOpenList={setShowOpenList} />
+          <ListsCard onListClick={handleListClick} />
 
           {/* Closed Cash */}
           <div className="flex items-center gap-3 p-3">
@@ -191,7 +193,12 @@ const Bullets = ({ setActivePage }) => {
 
       {showOpenList && (
         <div>
-          <OpenList handleListclick={handleListclick} setActivePage={setActivePage} />
+          {/* ✅ Pass selected list id into OpenList */}
+          <OpenList 
+            listId={selectedListId} 
+            handleListclick={() => setShowOpenList(false)} 
+            setActivePage={setActivePage} 
+          />
         </div>
       )}
     </div>
