@@ -1,7 +1,7 @@
 // ProtectedRoute.jsx
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
-import { supabase } from "../supabase/SupaBaseClient";
+import { supabase } from "@/supabase/SupaBaseClient";
 
 export default function ProtectedRoute() {
   const [isAuthenticated, setIsAuthenticated] = useState(null); // null = loading

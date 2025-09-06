@@ -1,11 +1,12 @@
 import { Menu } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { supabase } from "../../supabase/SupaBaseClient";
 import HomePage from "../../dashboard/home/HomePage";
 import Bullets from "../../dashboard/home/Bullets";
 import Note from "../../dashboard/home/Note";
 import Teams from "../../dashboard/home/Teams";
 import OpenTeamDetail from "../../dashboard/home/teams/OpenTeamDetail";
+import { supabase } from "@/supabase/SupaBaseClient";
+import { useNavigate } from "react-router-dom";
 
 const MainSideBar = () => {
   const [userName, setUserName] = useState("");
@@ -69,6 +70,18 @@ const MainSideBar = () => {
     }
   };
 
+ // handle logout
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      console.error('Logout failed:', error.message);
+    } else {
+      navigate('/'); // 👈 redirect back to login or home page
+    }
+  };
+
   return (
     <div className="">
       <div className="drawer lg:drawer-open min-h-screen ">
@@ -101,7 +114,7 @@ const MainSideBar = () => {
         src="/logos/logo.png"
         onClick={() => setActivePage("home")}
         className="h-[70px] w-auto cursor-pointer"
-      />
+        /> 
 
       <div className="flex flex-col justify-center items-center gap-7 mt-10">
         {menuItems.map((item) => (
@@ -110,9 +123,22 @@ const MainSideBar = () => {
             src={activePage === item.id ? item.activeIcon : item.defaultIcon}
             onClick={() => setActivePage(item.id)}
             className="h-[30px] w-auto cursor-pointer"
-          />
-        ))}
+            />
+          ))}
       </div>
+
+      {/* ✅ Logout Button */} 
+      <button
+        onClick={handleLogout}
+        className="w-12 h-12 flex items-center justify-center 
+             rounded-full
+             "
+           >
+              <img src="./public/sidebar/logout.png" className="w-6 h-6 ms-2 mt-8 flex items-center justify-center 
+               rounded-full bg-gray-200 
+               hover:bg-red-300 transition" alt="" />
+        </button>
+
     </div>
 
     {/* Bottom section: Profile */}

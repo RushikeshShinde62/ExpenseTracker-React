@@ -1,6 +1,6 @@
 // src/components/Login.jsx
 import React, { useEffect, useState } from 'react';
-import { supabase } from '../../supabase/SupaBaseClient';
+import { supabase } from "@/supabase/SupaBaseClient";
 import { Link, useNavigate } from 'react-router';
 import GoogleLogin from '../../components/GoogleLogin';
 
