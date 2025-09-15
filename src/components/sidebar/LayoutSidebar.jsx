@@ -7,7 +7,7 @@ const LayoutSidebar = () => {
   return (
     <div className="flex min-h-screen">
       <MainSideBar />
-      <div className="flex p-6 ">
+      <div className="flex-1 pl-24 pt-4 absolute">
         <Outlet /> {/* Page content here */}
       </div>
     </div>

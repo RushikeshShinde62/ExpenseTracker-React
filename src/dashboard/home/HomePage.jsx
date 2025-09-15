@@ -1,38 +1,30 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import { Search } from "lucide-react";
-import RecentActivity from "./recent/RecentActivity";
-import PendingRefur from "./recent/PendingRefur";
-import AllList from "./fourcompo/AllList";
-import CreateList from "./fourcompo/CreateList";
-import TeamsForDashBoard from "./fourcompo/TeamsForDashBoard";
-import Report from "./fourcompo/Report";
+import { Outlet, NavLink, useLocation } from "react-router-dom";
 
 export default function HomePage() {
   const [userName, setUserName] = useState("");
-  const [active, setActive] = useState("All List");
+  const location = useLocation();
 
   const buttons = [
-    { id: 1, label: "Create List", icon: "/home/list.png", activeIcon: "/home/list.png" },
-    { id: 2, label: "All List", icon: "/home/alllist.png", activeIcon: "/home/alllist.png" },
-    { id: 3, label: "Team", icon: "/home/team.png", activeIcon: "/home/team.png" },
-    { id: 4, label: "Report", icon: "/home/report.png", activeIcon: "/home/report.png" },
+    { id: 1, label: "Create List", path: "create-list", icon: "/home/list.png", activeIcon: "/home/list.png" },
+    { id: 2, label: "All List", path: "all-list", icon: "/home/alllist.png", activeIcon: "/home/alllist.png" },
+    { id: 3, label: "Team", path: "team", icon: "/home/team.png", activeIcon: "/home/team.png" },
+    { id: 4, label: "Report", path: "report", icon: "/home/report.png", activeIcon: "/home/report.png" },
   ];
 
-  const renderComponent = () => {
-    switch (active) {
-      case "Create List":
-        return <CreateList />;  
-      case "All List":
-        return <AllList />;     
-      case "Team":
-        return <TeamsForDashBoard />;
-      case "Report":
-        return <Report />;
-      default:
-        return null;
-    }
+  // Determine active tab based on current path
+  const getCurrentTab = () => {
+    const currentPath = location.pathname;
+    if (currentPath.endsWith('/home') || currentPath.endsWith('/all-list')) return 'all-list';
+    if (currentPath.includes('/create-list')) return 'create-list';
+    if (currentPath.includes('/team')) return 'team';
+    if (currentPath.includes('/report')) return 'report';
+    return 'all-list'; // default
   };
+
+  const activeTab = getCurrentTab();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -52,9 +44,9 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="">
+    <div className="w-full">
       <div className="flex justify-between items-center gap-5 -mt-7 ml-4">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 flex-1">
           <p className="text-sm md:text-[28px] font-semibold">Hi ! {userName},</p>
           <p className="font-normal text-sm md:text-[20px] text-customPurple mt-2">
             how do we help you today ?
@@ -73,30 +65,36 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div>
+        <div className="flex-shrink-0">
           <img src="/list/bell.png" className="h-[40px] w-auto" />
         </div>
       </div>
 
       <div className="flex flex-row gap-3 mx-4">
         {buttons.map((btn) => (
-          <div
+          <NavLink
             key={btn.id}
-            className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer`}
-            onClick={() => setActive(btn.label)}
+            to={btn.path}
+            className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer transition-colors ${
+              activeTab === btn.path 
+                ? 'bg-gray-400 text-white border-customPurple' 
+                : 'hover:bg-gray-50'
+            }`}
           >
             <img
-              src={active === btn.label ? btn.activeIcon : btn.icon}
+              src={activeTab === btn.path ? btn.activeIcon : btn.icon}
               alt={btn.label}
               className="w-[17px] h-auto"
             />
             <p>{btn.label}</p>
-          </div>
+          </NavLink>
         ))}
       </div>
 
-      {/* component display */}
-      <div className="mt-4">{renderComponent()}</div>
+      {/* Component display via React Router */}
+      <div className="mt-4 w-full">
+        <Outlet />
+      </div>
     </div>
   );
 }
