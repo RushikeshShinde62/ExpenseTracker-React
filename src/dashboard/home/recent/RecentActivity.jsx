@@ -116,7 +116,7 @@ const RecentActivity = () => {
           mainMessage: (
             <>
               {profile.username} logged{" "}
-              <span><b>Rs.{expense.amount}</b> /-</span>
+              <span>Rs.{expense.amount}</span> /-
             </>
           ),
           subMessage: (
