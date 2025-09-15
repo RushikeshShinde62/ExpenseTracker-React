@@ -18,7 +18,7 @@ const GoogleLogin = () => {
       async (event, session) => {
         if (event === 'SIGNED_IN') {
           console.log('User signed in:', session?.user);
-          navigate('/dashboard'); // ✅ Navigate to dashboard or any page
+          navigate('/app/home'); // ✅ Navigate to dashboard or any page
         }
       }
     );

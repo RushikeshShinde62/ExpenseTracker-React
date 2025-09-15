@@ -1,45 +1,59 @@
-import React from "react";
+import {
+  createBrowserRouter,
+  RouterProvider,
+} from "react-router-dom";
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "./pages/LoginSignup/Login";
 import Signup from "./pages/LoginSignup/Signup";
-import DashBoard from "./dashboard/DashBoard";
 import ConfirmEmail from "./pages/LoginSignup/ConfirmEmail";
-import ProtectedRoute from "./routes/ProtectedRoute";
 import ForgotPassword from "./pages/password/ForgotPassword";
 import ResetEmail from "./pages/password/ResetEmail";
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+import LayoutSidebar from "./components/sidebar/LayoutSidebar"; 
 import HomePage from "./dashboard/home/HomePage";
-import MainSideBar from "./components/sidebar/MainSideBar";
 import OpenList from "./dashboard/home/lists/OpenList";
 import OpenTeamDetail from "./dashboard/home/teams/OpenTeamDetail";
+import TeamsPageTables from "./dashboard/home/teams/TeamsPageTables";
+import Bullets from "./dashboard/home/Bullets"
+import Note from "./dashboard/home/Note";
+import Teams from "./dashboard/home/Teams";
+import ListsCard from "./components/cards/ListsCard"
 
-const App = () => {
-  return (
-    <div className="">
-  <BrowserRouter>
-    <Routes>
-      {/* Public Routes */}
-      <Route path="/" element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/confirm" element={<ConfirmEmail />} />
-      <Route path="/forgot" element={<ForgotPassword />} />
-      <Route path="/reset" element={<ResetEmail />} />
+const router = createBrowserRouter([
+  // Public
+  { path: "/", element: <Login /> },
+  { path: "/signup", element: <Signup /> },
+  { path: "/confirm", element: <ConfirmEmail /> },
+  { path: "/forgot", element: <ForgotPassword /> },
+  { path: "/reset", element: <ResetEmail /> },
 
-      {/* Protected Routes */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<DashBoard />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/dashboard" element={<MainSideBar />} />
-        <Route path="/openList" element={<OpenList />} />
-        <Route path="/openTeam" element={<OpenTeamDetail />} />
-         
-      </Route>
-    </Routes>
-  </BrowserRouter>
+  // Protected
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: "/app",
+        element: <LayoutSidebar  />, // Sidebar always visible
+        children: [
+          { path: "home", element: <HomePage /> },
+          { path: "bullets", element: <Bullets />, 
+            children: [
+              // { index: true, element: <ListsCard /> },   // ✅ default child
+              { path: "openList", element: <OpenList /> },
+            ]
+          },
+          { path: "openTeam", element: <OpenTeamDetail /> },
+          { path: "teams", element: <Teams /> },
+          { path: "notes", element: <Note /> },
+        ],
+      },
+    ],
+  },
+]);
 
-
-    </div>
-  );
-};
+function App() {
+  return <RouterProvider  router={router} />;
+}
 
 export default App;

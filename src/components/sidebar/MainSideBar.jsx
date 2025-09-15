@@ -1,16 +1,12 @@
 import { Menu } from "lucide-react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import React, { useEffect, useState } from "react";
-import HomePage from "../../dashboard/home/HomePage";
-import Bullets from "../../dashboard/home/Bullets";
-import Note from "../../dashboard/home/Note";
-import Teams from "../../dashboard/home/Teams";
-import OpenTeamDetail from "../../dashboard/home/teams/OpenTeamDetail";
 import { supabase } from "@/supabase/SupaBaseClient";
-import { useNavigate } from "react-router-dom";
 
 const MainSideBar = () => {
   const [userName, setUserName] = useState("");
-  const [activePage, setActivePage] = useState("home");
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -30,125 +26,71 @@ const MainSideBar = () => {
   }, []);
 
   const menuItems = [
-    {
-      id: "home",
-      defaultIcon: "/sidebar/home.png",
-      activeIcon: "/sidebar/activehome.png",
-    },
-    {
-      id: "bullets",
-      defaultIcon: "/sidebar/bullets.png",
-      activeIcon: "/sidebar/activebullets.png",
-    },
-    {
-      id: "teams",
-      defaultIcon: "/sidebar/teams.png",
-      activeIcon: "/sidebar/activeteams.png",
-    },
-    {
-      id: "notes",
-      defaultIcon: "/sidebar/note.png",
-      activeIcon: "/sidebar/note.png",
-    },
+    { id: "home", defaultIcon: "/sidebar/home.png", activeIcon: "/sidebar/activehome.png", path: "/app/home" },
+    { id: "bullets", defaultIcon: "/sidebar/bullets.png", activeIcon: "/sidebar/activebullets.png", path: "/app/bullets" },
+    { id: "teams", defaultIcon: "/sidebar/teams.png", activeIcon: "/sidebar/activeteams.png", path: "/app/teams" },
+    { id: "notes", defaultIcon: "/sidebar/note.png", activeIcon: "/sidebar/note.png", path: "/app/notes" },
   ];
-
-  const renderPage = () => {
-    switch (activePage) {
-      case "home":
-        return <HomePage />;
-      case "bullets":
-        return <Bullets setActivePage={setActivePage} />;
-      case "teams":
-        return <Teams setActivePage={setActivePage} />;
-      case "notes":
-        return <Note />;
-      case "profile":
-        return <ProfilePage />;
-
-      default:
-        return <HomePage />;
-    }
-  };
-
- // handle logout
-  const navigate = useNavigate();
 
   const handleLogout = async () => {
     const { error } = await supabase.auth.signOut();
     if (error) {
-      console.error('Logout failed:', error.message);
+      console.error("Logout failed:", error.message);
     } else {
-      navigate('/'); // 👈 redirect back to login or home page
+      navigate("/");
     }
   };
 
   return (
-    <div className="">
-      <div className="drawer lg:drawer-open min-h-screen ">
-        <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
+    <div className="drawer lg:drawer-open min-h-screen">
+      <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
 
-        {/* MAIN CONTENT AREA */}
-        <div className="drawer-content flex flex-col  p-6 w-full">
-          {/* Mobile toggle */}
-          <label
-            htmlFor="my-drawer-2"
-            className="bg-customPurple rounded-md p-2 absolute  mt-7 cursor-pointer max-w-[50px] text-center justify-center flex z-20 text-white drawer-button lg:hidden"
-          >
-            <Menu />
-          </label>
+      {/* SIDEBAR */}
+      <div className="drawer-side z-30 border-r-2">
+        <label htmlFor="my-drawer-2" className="drawer-overlay"></label>
 
-          {/* Render the active page here */}
-          <div className="flex-1">{renderPage()}</div>
+        <div className="flex flex-col justify-between items-center w-80 max-w-[71px] min-h-full bg-white">
+          {/* Logo */}
+          <div className="flex flex-col items-center">
+            <Link to="/app/home">
+              <img
+                src="/logos/logo.png"
+                onClick={() => navigate("/home")}
+                className="h-[70px] w-auto cursor-pointer"
+              />
+            </Link>
+
+            {/* Menu */}
+            <div className="flex flex-col justify-center items-center gap-7 mt-10">
+              {menuItems.map((item) => (
+                <Link key={item.id} to={item.path}>
+                  <img
+                    src={location.pathname === item.path ? item.activeIcon : item.defaultIcon}
+                    className="h-[30px] w-auto cursor-pointer"
+                  />
+                </Link>
+              ))}
+            </div>
+
+            {/* Logout */}
+            <button
+              onClick={handleLogout}
+              className="w-12 h-12 flex items-center justify-center rounded-full mt-8"
+            >
+              <img
+                src="/sidebar/logout.png"
+                className="w-6 h-6 rounded-full bg-gray-200 hover:bg-red-300 transition"
+                alt="logout"
+              />
+            </button>
+          </div>
+
+          {/* Profile */}
+          <div className="flex flex-col items-center gap-2 mb-6">
+            <img src="/sidebar/profile.png" className="h-[30px] w-auto" />
+            <p className="text-[12px]">{userName || "...."}</p>
+          </div>
         </div>
-
-        {/* SIDEBAR */}
-    <div className="drawer-side z-30 border-r-2">
-  <label htmlFor="my-drawer-2" className="drawer-overlay"></label>
-  
-  {/* Sidebar wrapper as flex column */}
-  <div className="flex flex-col justify-between items-center w-80 max-w-[71px] min-h-full bg-white">
-    
-    {/* Top section: Logo + Menu */}
-    <div className="flex flex-col items-center">
-      <img
-        src="/logos/logo.png"
-        onClick={() => setActivePage("home")}
-        className="h-[70px] w-auto cursor-pointer"
-        /> 
-
-      <div className="flex flex-col justify-center items-center gap-7 mt-10">
-        {menuItems.map((item) => (
-          <img
-            key={item.id}
-            src={activePage === item.id ? item.activeIcon : item.defaultIcon}
-            onClick={() => setActivePage(item.id)}
-            className="h-[30px] w-auto cursor-pointer"
-            />
-          ))}
-      </div>
-
-      {/* ✅ Logout Button */} 
-      <button
-        onClick={handleLogout}
-        className="w-12 h-12 flex items-center justify-center 
-             rounded-full
-             "
-           >
-              <img src="./public/sidebar/logout.png" className="w-6 h-6 ms-2 mt-8 flex items-center justify-center 
-               rounded-full bg-gray-200 
-               hover:bg-red-300 transition" alt="" />
-        </button>
-
-    </div>
-
-    {/* Bottom section: Profile */}
-    <div className="flex flex-col items-center gap-2 mb-6">
-      <img src="/sidebar/profile.png" className="h-[30px] w-auto" />
-      <p className="text-[12px]">{userName || "...."}</p>
-    </div>
-  </div>
-</div>
-
       </div>
     </div>
   );

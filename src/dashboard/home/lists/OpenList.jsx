@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
+import { Link } from "react-router-dom";
 
 const OpenList = ({ handleListclick, setActivePage, listId }) => {
   const [list, setList] = useState(null);
@@ -80,9 +81,13 @@ const OpenList = ({ handleListclick, setActivePage, listId }) => {
       {/* Breadcrumb bar */}
       <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white w-[calc(100vw-70px)]">
         <div className="flex gap-3 mx-11 mt-1 text-[15px]">
+          <Link to="/app/home">
           <p onClick={() => setActivePage("home")} className="font-normal cursor-pointer">Home</p>
+          </Link>
           <img src="/list/arrow.png" className="h-[11px] w-auto mt-2" alt="arrow" />
+          <Link to="/app/bullets">
           <p onClick={handleListclick} className="font-semibold text-[#4b5563] cursor-pointer">Lists</p>
+          </Link>
           <img src="/list/arrow.png" className="h-[11px] w-auto mt-2" alt="arrow" />
           <p className="font-semibold text-[#4b5563]">{list.name}</p>
         </div>
