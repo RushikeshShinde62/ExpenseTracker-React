@@ -134,7 +134,7 @@ const OpenList = ({ handleListclick, setActivePage, listId }) => {
         <div className="overflow-x-auto p-4 mt-6">
           <table className="table-fixed border border-[#e0d5ee] w-[762px] h-[514px]">
             <thead>
-              <tr className="bg-black text-[14px] h-[40px] text-[#4b5563] text-white font-semibold">
+              <tr className="bg-[#f3eef8] text-[14px] h-[40px] text-[#4b5563] font-semibold">
                 <th className="border border-[#e0d5ee]">Date</th>
                 <th className="border border-[#e0d5ee]">Category</th>
                 <th className="border border-[#e0d5ee]">Amount</th>
