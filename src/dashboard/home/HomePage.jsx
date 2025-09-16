@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import { Search } from "lucide-react";
 import { Outlet, NavLink, useLocation } from "react-router-dom";
+import CreateListModal from "./fourcompo/CreateList";
 
 export default function HomePage() {
   const [userName, setUserName] = useState("");
+  const [showCreateModal, setShowCreateModal] = useState(false);
   const location = useLocation();
 
   const buttons = [
@@ -23,7 +25,7 @@ export default function HomePage() {
     if (currentPath.includes('/report')) return 'report';
     return 'all-list'; // default
   };
-
+ 
   const activeTab = getCurrentTab();
 
   useEffect(() => {
@@ -42,6 +44,20 @@ export default function HomePage() {
 
     fetchUser();
   }, []);
+
+  const handleCreateListClick = (e) => {
+    e.preventDefault();
+    setShowCreateModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowCreateModal(false);
+  };
+
+  const handleListCreated = () => {
+    setShowCreateModal(false);
+    // You can add additional logic here like refreshing data
+  };
 
   return (
     <div className="w-full">
@@ -72,24 +88,51 @@ export default function HomePage() {
 
       <div className="flex flex-row gap-3 mx-4">
         {buttons.map((btn) => (
-          <NavLink
-            key={btn.id}
-            to={btn.path}
-            className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer transition-colors ${
-              activeTab === btn.path 
-                ? 'bg-gray-400 text-white border-customPurple' 
-                : 'hover:bg-gray-50'
-            }`}
-          >
-            <img
-              src={activeTab === btn.path ? btn.activeIcon : btn.icon}
-              alt={btn.label}
-              className="w-[17px] h-auto"
-            />
-            <p>{btn.label}</p>
-          </NavLink>
+          btn.path === 'create-list' ? (
+            <button
+              key={btn.id}
+              onClick={handleCreateListClick}
+              className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer transition-colors ${
+                activeTab === btn.path 
+                  ? 'bg-gray-400 text-white border-customPurple' 
+                  : 'hover:bg-gray-50'
+              }`}
+            >
+              <img
+                src={activeTab === btn.path ? btn.activeIcon : btn.icon}
+                alt={btn.label}
+                className="w-[17px] h-auto"
+              />
+              <p>{btn.label}</p>
+            </button>
+          ) : (
+            <NavLink
+              key={btn.id}
+              to={btn.path}
+              className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer transition-colors ${
+                activeTab === btn.path 
+                  ? 'bg-gray-400 text-white border-customPurple' 
+                  : 'hover:bg-gray-50'
+              }`}
+            >
+              <img
+                src={activeTab === btn.path ? btn.activeIcon : btn.icon}
+                alt={btn.label}
+                className="w-[17px] h-auto"
+              />
+              <p>{btn.label}</p>
+            </NavLink>
+          )
         ))}
       </div>
+
+      {/* Create List Modal */}
+      {showCreateModal && (
+        <CreateListModal 
+          onClose={handleCloseModal}
+          onListCreated={handleListCreated}
+        />
+      )}
 
       {/* Component display via React Router */}
       <div className="mt-4 w-full">
