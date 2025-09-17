@@ -5,6 +5,7 @@ import ListsCard from "../../components/cards/ListsCard";
 import ClosedCard from "../../components/cards/ClosedCard";
 import OpenList from "../../dashboard/home/lists/OpenList";
 import { supabase } from "@/supabase/SupaBaseClient";
+import AddUser from "./AddUser"; 
 
 const Bullets = ({ setActivePage }) => {
   const [showMenu, setShowMenu] = useState(false);
@@ -12,6 +13,12 @@ const Bullets = ({ setActivePage }) => {
   const [selectedListId, setSelectedListId] = useState(null);
   const [activeCount, setActiveCount] = useState(0);
   const [totalCash, setTotalCash] = useState(0);
+  const [showAddUserModal, setShowAddUserModal] = useState(false);
+  const [users, setUsers] = useState([
+    { id: 1, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
+    { id: 2, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
+    { id: 3, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
+  ]);
 
   const menuRef = useRef(null);
   const location = useLocation();
@@ -31,6 +38,31 @@ const Bullets = ({ setActivePage }) => {
   const handleListClick = (listId) => {
     setSelectedListId(listId);
     setShowOpenList(true);
+  };
+
+  // Handle Add People button click
+  const handleAddPeopleClick = () => {
+    setShowAddUserModal(true);
+    setShowMenu(false); // Close the menu when modal opens
+  };
+
+  // Handle saving new user
+  const handleSaveUser = (newUserData) => {
+    const newUser = {
+      id: users.length + 1,
+      name: newUserData.name,
+      avatar: "/list/profile2.png",
+      email: newUserData.email,
+      designation: newUserData.designation,
+    };
+    setUsers((prevUsers) => [...prevUsers, newUser]);
+    setShowAddUserModal(false);
+    console.log("New User Added:", newUserData);
+  };
+
+  // Handle cancelling add user
+  const handleCancelAddUser = () => {
+    setShowAddUserModal(false);
   };
 
   // ✅ Close menu when clicked outside
@@ -149,21 +181,24 @@ const Bullets = ({ setActivePage }) => {
             <div className="flex justify-end mr-[120px]">
               <div className="absolute w-[151px] h-[202px] rounded-sm border z-30 bg-white text-[#4b5563] shadow-sm shadow-[#662caa4d]">
                 <div className="flex text-[10px] font-medium p-2">
-                  <h1>People </h1> <p> (3) </p>
+                  <h1>People </h1> <p> ({users.length}) </p>
                 </div>
                 <div>
-                  {[1, 2, 3].map((i) => (
+                  {users.map((user) => (
                     <div
-                      key={i}
+                      key={user.id}
                       className="flex items-center justify-center mb-3 gap-2"
                     >
-                      <img src="/list/profile2.png" className="h-[25px] w-auto" />
-                      <p className="text-[9px] font-light">Vishal Dharankar</p>
+                      <img src={user.avatar} className="h-[25px] w-auto" />
+                      <p className="text-[9px] font-light">{user.name}</p>
                     </div>
                   ))}
                 </div>
                 <div className="bg-[#662caa4d] h-[1px] mx-2 mb-3"></div>
-                <div className="flex items-center justify-center gap-2">
+                <div 
+                  className="flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 p-2"
+                  onClick={handleAddPeopleClick}
+                >
                   <img src="/list/pluspro.png" className="h-[25px] w-auto" />
                   <p className="text-[9px] text-[#4b5563] font-medium">
                     Add People
@@ -191,6 +226,11 @@ const Bullets = ({ setActivePage }) => {
           <div className="mt-3">
             <ClosedCard />
           </div>
+
+          {/* Conditionally render the imported AddUser component */}
+          {showAddUserModal && (
+            <AddUser onSave={handleSaveUser} onCancel={handleCancelAddUser} />
+          )}
         </>
       ) : (
         <OpenList
