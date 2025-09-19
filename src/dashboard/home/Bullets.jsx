@@ -42,8 +42,8 @@ const Bullets = ({ setActivePage }) => {
 
   // Handle Add People button click
   const handleAddPeopleClick = () => {
+    console.log("Add People Clicked");
     setShowAddUserModal(true);
-    setShowMenu(false); // Close the menu when modal opens
   };
 
   // Handle saving new user
@@ -66,16 +66,16 @@ const Bullets = ({ setActivePage }) => {
   };
 
   // ✅ Close menu when clicked outside
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) {
-        setShowMenu(false);
-      }
-    };
+  // useEffect(() => {
+  //   const handleClickOutside = (e) => {
+  //     if (menuRef.current && !menuRef.current.contains(e.target)) {
+  //       setShowMenu(false);
+  //     }
+  //   };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  //   document.addEventListener("mousedown", handleClickOutside);
+  //   return () => document.removeEventListener("mousedown", handleClickOutside);
+  // }, []);
 
   // ✅ Fetch list count + total cash
   useEffect(() => {
@@ -195,7 +195,7 @@ const Bullets = ({ setActivePage }) => {
                   ))}
                 </div>
                 <div className="bg-[#662caa4d] h-[1px] mx-2 mb-3"></div>
-                <div 
+                <div
                   className="flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 p-2"
                   onClick={handleAddPeopleClick}
                 >
