@@ -1,14 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
 import { supabase } from "@/supabase/SupaBaseClient";
+import { Link } from "react-router-dom";
 
 // ✅ Accept only one prop: onListClick
 const ListsCard = ({ onListClick }) => {
   const [lists, setLists] = useState([]);
   const [loading, setLoading] = useState(false);
-
-  const navigate = useNavigate();
 
   // ✅ Fetch lists only
   const fetchLists = async () => {
@@ -16,7 +14,7 @@ const ListsCard = ({ onListClick }) => {
       .from("lists")
       .select("id, name, budget, total, created_at");
 
-    if (error) { 
+    if (error) {
       console.error("Error fetching lists:", error.message);
       return [];
     }
@@ -44,14 +42,10 @@ const ListsCard = ({ onListClick }) => {
           <p className="text-sm text-gray-500">No lists available.</p>
         ) : (
           lists.map((list) => (
-            
             <div
               key={list.id}
-              // {/* ✅ just call the parent handler */}
-              onClick={() => onListClick(list.id)}   
-              className="border-[#e0d5ee] cursor-pointer border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
+              className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
             >
-              
               <div>
                 <h1 className="text-[#4b5563] text-[13px] font-bold">
                   {list.name}
@@ -67,12 +61,16 @@ const ListsCard = ({ onListClick }) => {
                 </p>
               </div>
 
-              <div>
-                <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px] text-[#4b5563] font-medium cursor-pointer">
+              {/* ✅ Fix: Put onClick directly on Link */}
+              <Link
+                to={`/app/bullets/openList`}
+                onClick={() => onListClick(list.id)}
+              >
+                <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px]  text-[#4b5563] font-medium cursor-pointer">
                   <p>View List</p>
                   <ArrowRight className="h-[14px] text-customPurple" />
                 </div>
-              </div>
+              </Link>
             </div>
           ))
         )}

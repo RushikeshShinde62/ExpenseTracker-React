@@ -57,7 +57,7 @@ const PendingRefur = () => {
       // NOTE: Data mapping intentionally disabled
       const formatted = [];
 
-      // Uncomment this if you want to display data
+      // Uncomment this if you want to display data in pending reimbursement
       // expenses.forEach((row) => {
       //   const profile = profiles.find((p) => p.user_id === row.user_id);
       //   if (profile) {

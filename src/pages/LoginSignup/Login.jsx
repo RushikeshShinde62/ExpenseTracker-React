@@ -1,7 +1,7 @@
 // src/components/Login.jsx
 import React, { useEffect, useState } from 'react';
 import { supabase } from "@/supabase/SupaBaseClient";
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router-dom';
 import GoogleLogin from '../../components/GoogleLogin';
 
 const Login = () => {
@@ -44,7 +44,7 @@ const handleLogin = async (e) => {
   SetSuccess("Login successful! Redirecting...");
   setTimeout(() => {
     SetSuccess('');
-    navigate('/dashboard');
+    navigate('/app/home');
   }, 3000);
 };
 
