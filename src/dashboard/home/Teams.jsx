@@ -55,7 +55,7 @@ const Teams = ({setActivePage}) => {
             type="text"
             className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full text-gray-800 border border-gray-200 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
           />
-        </div>
+        </div> 
       </div>
 
             {/* MAIN TEAMS CARDS */}

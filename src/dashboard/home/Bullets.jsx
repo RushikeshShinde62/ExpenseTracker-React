@@ -14,6 +14,7 @@ const Bullets = ({ setActivePage }) => {
   const [activeCount, setActiveCount] = useState(0);
   const [totalCash, setTotalCash] = useState(0);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState(null); // ← NEW: Store logged-in user's ID
   const [users, setUsers] = useState([
     { id: 1, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
     { id: 2, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
@@ -22,6 +23,31 @@ const Bullets = ({ setActivePage }) => {
 
   const menuRef = useRef(null);
   const location = useLocation();
+
+  // ✅ NEW: Fetch current logged-in user's ID
+  useEffect(() => {
+    const getCurrentUser = async () => {
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+
+      if (userError) {
+        console.error("Error fetching user:", userError.message);
+        return;
+      }
+
+      if (!user) {
+        console.error("No authenticated user found");
+        return;
+      }
+
+      setCurrentUserId(user.id);
+      console.log("Current User ID:", user.id);
+    };
+
+    getCurrentUser();
+  }, []);
 
   // ✅ Sync with URL: if we are back at /app/bullets → hide OpenList
   useEffect(() => {
@@ -48,34 +74,23 @@ const Bullets = ({ setActivePage }) => {
 
   // Handle saving new user
   const handleSaveUser = (newUserData) => {
+    console.log("New User Added from Edge Function:", newUserData);
+    
     const newUser = {
       id: users.length + 1,
-      name: newUserData.name,
+      name: newUserData.username || newUserData.name,
       avatar: "/list/profile2.png",
       email: newUserData.email,
       designation: newUserData.designation,
     };
     setUsers((prevUsers) => [...prevUsers, newUser]);
     setShowAddUserModal(false);
-    console.log("New User Added:", newUserData);
   };
 
   // Handle cancelling add user
   const handleCancelAddUser = () => {
     setShowAddUserModal(false);
   };
-
-  // ✅ Close menu when clicked outside
-  // useEffect(() => {
-  //   const handleClickOutside = (e) => {
-  //     if (menuRef.current && !menuRef.current.contains(e.target)) {
-  //       setShowMenu(false);
-  //     }
-  //   };
-
-  //   document.addEventListener("mousedown", handleClickOutside);
-  //   return () => document.removeEventListener("mousedown", handleClickOutside);
-  // }, []);
 
   // ✅ Fetch list count + total cash
   useEffect(() => {
@@ -227,9 +242,13 @@ const Bullets = ({ setActivePage }) => {
             <ClosedCard />
           </div>
 
-          {/* Conditionally render the imported AddUser component */}
-          {showAddUserModal && (
-            <AddUser onSave={handleSaveUser} onCancel={handleCancelAddUser} />
+          {/* ✅ UPDATED: Now passes ownerUserId prop */}
+          {showAddUserModal && currentUserId && (
+            <AddUser 
+              onSave={handleSaveUser} 
+              onCancel={handleCancelAddUser}
+              ownerUserId={currentUserId}
+            />
           )}
         </>
       ) : (
