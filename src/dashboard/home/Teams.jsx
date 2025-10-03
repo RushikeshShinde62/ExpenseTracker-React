@@ -127,7 +127,7 @@ const Teams = ({ setActivePage }) => {
             <div className="relative flex items-center">
               <Search
                 strokeWidth={2}
-                className="absolute left-3 text-[#b194d3] cursor-pointer h-[15px] w-[15px]"
+                className="absolute left-3 ml-3 text-[#b194d3] cursor-pointer h-[15px] w-[15px]"
                 onClick={() => console.log("Search clicked")}
               />
               <input

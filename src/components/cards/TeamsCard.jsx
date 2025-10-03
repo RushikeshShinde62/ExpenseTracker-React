@@ -79,7 +79,7 @@ const TeamsCard = ({ NavigateToDetails }) => {
       name: newUserData.username || newUserData.name,
       role: newUserData.designation,
       email: newUserData.email,
-      img: "/sidebar/profile2.png",
+      img: "/list/profile2.png",
     };
     setProfiles((prev) => [...prev, newUser]);
     setShowAddUserModal(false);
