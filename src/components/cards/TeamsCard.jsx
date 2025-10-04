@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
-import AddUser from "../../dashboard/home/AddUser"; // import your AddUser component
+import AddUser from "../../dashboard/home/AddUser";
 
 const TeamsCard = ({ NavigateToDetails }) => {
   const [profiles, setProfiles] = useState([]);
@@ -31,6 +31,7 @@ const TeamsCard = ({ NavigateToDetails }) => {
     };
 
     getCurrentUser();
+
   }, []);
 
   // Fetch team members
@@ -72,17 +73,14 @@ const TeamsCard = ({ NavigateToDetails }) => {
   // Add user handlers
   const handleAddPeopleClick = () => setShowAddUserModal(true);
 
-  const handleSaveUser = (newUserData) => {
+  // **Updated handleSaveUser** to refresh after submission
+  const handleSaveUser = async (newUserData) => {
     console.log("New User Added:", newUserData);
-    const newUser = {
-      user_id: newUserData.id || profiles.length + 1,
-      name: newUserData.username || newUserData.name,
-      role: newUserData.designation,
-      email: newUserData.email,
-      img: "/list/profile2.png",
-    };
-    setProfiles((prev) => [...prev, newUser]);
     setShowAddUserModal(false);
+
+    if (currentUserId) {
+      await fetchTeamMembers(currentUserId); // refresh the list from Supabase
+    }
   };
 
   const handleCancelAddUser = () => setShowAddUserModal(false);
@@ -105,51 +103,59 @@ const TeamsCard = ({ NavigateToDetails }) => {
     );
   }
 
+  
+
   return (
     <div>
-      {/* ================= Add People Button / Dropdown ================= */}
-      
-
       {/* ================= Team Members ================= */}
       {profiles.length === 0 ? (
-  <div className="flex flex-col items-center justify-center p-10 gap-4">
-    <p className="text-gray-600">
-      No team members found. Add some team members to get started!
-    </p>
-    <button
-      onClick={() => setShowAddUserModal(true)} // or your own handler
-      className="bg-customPurple text-white px-4 py-2 rounded-lg font-medium hover:bg-[#8c6bbd] transition-colors"
-    >
-      + Create Team
-    </button>
-  </div>
-) : (
-  <div className="flex flex-wrap gap-10">
-    {profiles.map((profile, index) => (
-      <div
-        key={profile.user_id || index}
-        onClick={() => NavigateToDetails(profile)}
-        className="border border-[#e0d5ee] cursor-pointer h-[100px] w-[291px] bg-white rounded-[10px]"
-      >
-        <div className="p-4 flex gap-4">
-          <img src={profile.img} className="h-[40px] w-auto" alt={profile.name} />
-          <div className="flex flex-col gap-[2px]">
-            <h1 className="font-semibold text-[15px]">{profile.name}</h1>
-            <p className="text-[11px] text-[#4b5563] font-medium">{profile.role}</p>
-            <p className="text-[#4b5563] text-[9px] font-medium">{profile.email}</p>
-          </div>
+        <div className="flex flex-col items-center justify-center p-10 gap-4">
+          <p className="text-gray-600">
+            No team members found. Add some team members to get started!
+          </p>
+          <button
+            onClick={handleAddPeopleClick}
+            className="bg-customPurple text-white px-4 py-2 rounded-lg font-medium hover:bg-[#8c6bbd] transition-colors"
+          >
+            + Create Team
+          </button>
         </div>
-        <div className="flex justify-end mr-4 -mt-[82px]">
-          <img
-            src="/list/arrow2.png"
-            className="h-[20px] w-auto rounded-full border border-customPurple"
-            alt="arrow"
-          />
+      ) : (
+        <div className="flex flex-wrap gap-10">
+          {profiles.map((profile, index) => (
+            <div
+              key={profile.user_id || index}
+              onClick={() => NavigateToDetails(profile)}
+              className="border border-[#e0d5ee] cursor-pointer h-[100px] w-[291px] bg-white rounded-[10px]"
+            >
+              <div className="p-4 flex gap-4">
+                <img
+                  src={profile.img}
+                  className="h-[40px] w-auto"
+                  alt={profile.name}
+                />
+                <div className="flex flex-col gap-[2px]">
+                  <h1 className="font-semibold text-[15px]">{profile.name}</h1>
+                  <p className="text-[11px] text-[#4b5563] font-medium">
+                    {profile.role}
+                  </p>
+                  <p className="text-[#4b5563] text-[9px] font-medium">
+                    {profile.email}
+                  </p>
+                </div>
+              </div>
+              <div className="flex justify-end mr-4 -mt-[82px]">
+                <img
+                  src="/list/arrow2.png"
+                  className="h-[20px] w-auto rounded-full border border-customPurple"
+                  alt="arrow"
+                />
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-    ))}
-  </div>
-)}
+      )}
+
       {/* ================= AddUser Modal ================= */}
       {showAddUserModal && (
         <AddUser
