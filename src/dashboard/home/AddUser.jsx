@@ -17,7 +17,7 @@ const AddUser = ({ onSave, onCancel, ownerUserId }) => {
     if (!email || !email.trim()) {
       setError("Please enter an email.");
       return;
-    }
+  } 
 
     setLoading(true);
 
@@ -77,6 +77,7 @@ const AddUser = ({ onSave, onCancel, ownerUserId }) => {
     } finally {
       setLoading(false);
     }
+    window.location.reload();
   };
 
   return (
