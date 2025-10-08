@@ -8,10 +8,154 @@ const OpenList = ({ handleListclick, setActivePage, listId }) => {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState(null);
 
+  const [showTeam, setShowTeam] = useState(false);
+  const [teamMembers, setTeamMembers] = useState([]);
+  const [teamLoading, setTeamLoading] = useState(false);
+  const [teamError, setTeamError] = useState(null);
+
+const [showAddPeople, setShowAddPeople] = useState(false);
+const [teamList, setTeamList] = useState([]);
+const [selectedTeams, setSelectedTeams] = useState([]);
+const [addLoading, setAddLoading] = useState(false);
+const [addError, setAddError] = useState(null);
+
+
   useEffect(() => {
     if (listId) fetchListData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listId]);
+
+const fetchTeamMembers = async () => {
+  setTeamLoading(true);
+  setTeamError(null);
+
+  try {
+  // 1️⃣ Get all teams associated with this list
+  const { data: listShareData, error: listShareError } = await supabase
+    .from('list_shares')
+    .select('team_id')
+    .eq('list_id', listId);
+
+  if (listShareError) throw new Error(listShareError.message);
+  if (!listShareData || listShareData.length === 0) {
+    throw new Error('No team associated with this list');
+  }
+
+  const teamIds = listShareData.map(row => row.team_id).filter(Boolean);
+
+  // 2️⃣ Fetch all members for all these teams
+  const { data: teamRows, error: teamError } = await supabase
+    .from('teams')
+    .select('m_id, designation')
+    .in('id', teamIds); // fetch all team members for these team IDs
+
+  if (teamError) throw new Error(teamError.message);
+  if (!teamRows || teamRows.length === 0) {
+    setTeamMembers([]);
+    return;
+  }
+
+  // 3️⃣ Collect all valid member IDs
+  const memberIds = teamRows.map(t => t.m_id).filter(Boolean);
+
+  let profiles = [];
+  if (memberIds.length > 0) {
+    const { data: profileData, error: profError } = await supabase
+      .from('profiles')
+      .select('user_id, username')
+      .in('user_id', memberIds);
+
+    if (profError) throw new Error(profError.message);
+    profiles = profileData || [];
+  }
+
+  // 4️⃣ Merge team rows with profile info
+  const enrichedMembers = teamRows.map(t => {
+    const profile = profiles.find(p => p.user_id === t.m_id);
+    return {
+      user_id: t.m_id || null,
+      username: profile?.username || '—',
+      designation: t.designation || '—',
+    };
+  });
+
+  setTeamMembers(enrichedMembers);
+
+} catch (err) {
+  console.error("❌ fetchTeamMembers error:", err.message);
+  setTeamError(err.message);
+  setTeamMembers([]);
+} finally {
+  setTeamLoading(false);
+}
+
+};
+
+// 
+const fetchTeams = async () => {
+  setAddLoading(true);
+  setAddError(null);
+  try {
+    // ✅ Get current user (the org owner)
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError || !user) throw new Error("User not authenticated");
+
+    // ✅ Fetch all team members in this org (where owner_id = current user)
+    const { data, error } = await supabase
+      .from("teams")
+      .select("id, m_id, designation, profiles:profiles!teams_m_id_fkey(user_id, username)")
+      .eq("owner_id", user.id)
+      .not("m_id", "is", null);
+
+    if (error) throw new Error(error.message);
+
+    const formatted = data.map((row) => ({
+      team_id: row.id,
+      user_id: row.m_id,
+      username: row.profiles.username,
+      designation: row.designation || "—",
+    }));
+
+    setTeamList(formatted);
+  } catch (err) {
+    console.error("❌ fetchTeams error:", err.message);
+    setAddError(err.message);
+  } finally {
+    setAddLoading(false);
+  }
+};
+
+// insert function
+const handleAddPeople = async () => {
+  if (selectedTeams.length === 0) return;
+  setAddLoading(true);
+  setAddError(null);
+
+  try {
+    const inserts = selectedTeams.map((teamId) => ({
+      list_id: listId,
+      team_id: teamId,
+    }));
+
+    // Use upsert with conflict target to avoid duplicate errors
+    const { error } = await supabase
+      .from("list_shares")
+      .upsert(inserts, { onConflict: ['list_id', 'team_id'] });
+
+    if (error) throw new Error(error.message);
+
+    setShowAddPeople(false);
+    setSelectedTeams([]);
+    await fetchTeamMembers(); // refresh existing list members
+  } catch (err) {
+    console.error("❌ handleAddPeople error:", err.message);
+    setAddError(err.message);
+  } finally {
+    setAddLoading(false);
+  }
+};
+
+
 
   const fetchListData = async () => {
     try {
@@ -124,6 +268,98 @@ const OpenList = ({ handleListclick, setActivePage, listId }) => {
           <p>{list.lastAdded ? new Date(list.lastAdded).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</p>
         </div>
       </div>
+
+  <div className="flex flex-row gap-4 px-4 mt-3">
+  <button
+    onClick={() => {
+      setShowTeam(!showTeam);
+      if (!showTeam && teamMembers.length === 0) fetchTeamMembers();
+    }}
+    className="bg-purple-200 hover:bg-purple-300 text-[#4b5563] px-4 py-2 rounded-md"
+  >
+    Added People
+  </button>
+
+  <button
+    onClick={() => {
+      setShowAddPeople(true);
+      if (teamList.length === 0) fetchTeams();
+    }}
+    className="bg-purple-200 hover:bg-purple-300 text-[#4b5563] px-4 py-2 rounded-md"
+  >
+    Add People
+  </button>
+</div>
+
+{showTeam && (
+  <div className="absolute bg-white border mt-2 rounded shadow p-4 z-20 w-[300px]">
+    <h3 className="font-semibold text-md mb-2 text-[#4b5563]">Team Members</h3>
+    {teamLoading && <p>Loading...</p>}
+    {teamError && <p className="text-red-500">{teamError}</p>}
+    <ul>
+      {teamMembers.map((member) => (
+        <li key={member.user_id} className="py-1 border-b text-gray-700">{member.username}</li>
+      ))}
+      {teamMembers.length === 0 && !teamLoading && !teamError && (
+        <li className="text-gray-400">No members</li>
+      )}
+    </ul>
+    <button className="mt-3 text-sm underline text-purple-600" onClick={() => setShowTeam(false)}>
+      Close
+    </button>
+  </div>
+)}
+
+{showAddPeople && (
+  <div className="absolute bg-white border mt-2 rounded shadow p-4 z-30 w-[350px]">
+    <h3 className="font-semibold text-md mb-2 text-[#4b5563]">Select Users to Add</h3>
+
+    {addLoading && <p>Loading...</p>}
+    {addError && <p className="text-red-500">{addError}</p>}
+
+    <div className="max-h-[250px] overflow-y-auto">
+      {teamList.map((member) => (
+        <label key={member.team_id} className="flex items-center gap-2 py-1">
+          <input
+            type="checkbox"
+            checked={selectedTeams.includes(member.team_id)}
+            onChange={() =>
+              setSelectedTeams((prev) =>
+                prev.includes(member.team_id)
+                  ? prev.filter((id) => id !== member.team_id)
+                  : [...prev, member.team_id]
+              )
+            }
+          />
+          <span className="text-gray-700">{member.username}</span>
+          <span className="text-gray-400 text-xs ml-auto">{member.designation}</span>
+        </label>
+      ))}
+
+      {teamList.length === 0 && !addLoading && (
+        <p className="text-gray-400">No team members found</p>
+      )}
+    </div>
+
+    <div className="flex justify-end gap-3 mt-3">
+      <button
+        onClick={() => setShowAddPeople(false)}
+        className="text-sm underline text-gray-500"
+      >
+        Cancel
+      </button>
+      <button
+        onClick={handleAddPeople}
+        disabled={addLoading || selectedTeams.length === 0}
+        className="bg-purple-200 hover:bg-purple-300 text-[#4b5563] px-3 py-1 rounded-md text-sm"
+      >
+        {addLoading ? "Adding..." : "Add"}
+      </button>
+    </div>
+  </div>
+)}
+
+
 
       {/* Purple line */}
       <div className='max-w-full mx-4 mt-3 bg-[#cfbee3] h-[1px]'></div>
