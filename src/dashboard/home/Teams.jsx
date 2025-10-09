@@ -200,6 +200,7 @@ const Teams = ({ setActivePage }) => {
           NaviagteBacktoTeams={NaviagteBacktoTeams}
           setActivePage={setActivePage}
           selectedMember={selectedMember} // Pass selected member here
+          ownerId={currentUserId}
         />
       )}
     </div>
