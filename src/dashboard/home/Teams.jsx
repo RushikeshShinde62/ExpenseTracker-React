@@ -11,6 +11,7 @@ const Teams = ({ setActivePage }) => {
   const [currentUserId, setCurrentUserId] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
   const [teamUsers, setTeamUsers] = useState([]);
+  const [selectedMember, setSelectedMember] = useState(null); // New state
   const menuRef = useRef(null);
 
   // Fetch current logged-in user ID
@@ -66,8 +67,17 @@ const Teams = ({ setActivePage }) => {
     }
   };
 
-  const NavigateToDetails = () => setDisplayDetail(true);
-  const NaviagteBacktoTeams = () => setDisplayDetail(false);
+  // Navigate to detail page and store selected member
+  const NavigateToDetails = (member) => {
+    setSelectedMember(member); // store clicked member
+    setDisplayDetail(true);    // show detail view
+  };
+
+  // Navigate back to teams and clear selected member
+  const NaviagteBacktoTeams = () => {
+    setDisplayDetail(false);
+    setSelectedMember(null);
+  };
 
   // Dropdown toggle
   const toggleMenu = () => setShowMenu((prev) => !prev);
@@ -80,9 +90,6 @@ const Teams = ({ setActivePage }) => {
 
   // Handle saving new user
   const handleSaveUser = (newUserData) => {
-    console.log("New User Added:", newUserData);
-
-    // Add the new user to the dropdown
     const newUser = {
       user_id: newUserData.id || teamUsers.length + 1,
       name: newUserData.username || newUserData.name,
@@ -105,10 +112,17 @@ const Teams = ({ setActivePage }) => {
           {/* HeaderBar */}
           <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)]">
             <div className="flex gap-3 mx-11 mt-1 text-[15px]">
-              <p onClick={() => setActivePage("home")} className="font-normal cursor-pointer">
+              <p
+                onClick={() => setActivePage("home")}
+                className="font-normal cursor-pointer"
+              >
                 Home
               </p>
-              <img src="/list/arrow.png" className="h-[11px] w-auto mt-2" alt="arrow" />
+              <img
+                src="/list/arrow.png"
+                className="h-[11px] w-auto mt-2"
+                alt="arrow"
+              />
               <p className="font-semibold text-[#4b5563]">Teams</p>
             </div>
             <div>
@@ -120,25 +134,22 @@ const Teams = ({ setActivePage }) => {
           <div className="p-3 flex items-center justify-between relative">
             {/* Left Side: Teams Heading */}
             <div className="flex items-center justify-between mb-6 max-w-[500px]">
-            {/* Title */}
-            <h1 className="text-[24px] font-semibold">Teams</h1>
+              <h1 className="text-[24px] font-semibold">Teams</h1>
 
-            {/* Search box */}
-            <div className="relative flex items-center">
-              <Search
-                strokeWidth={2}
-                className="absolute left-3 ml-3 text-[#b194d3] cursor-pointer h-[15px] w-[15px]"
-                onClick={() => console.log("Search clicked")}
-              />
-              <input
-                type="text"
-                className="w-[250px] h-[32px] pl-10 pr-3 ms-2 text-sm font-normal rounded-full text-gray-800 border border-gray-200 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
-                placeholder="Search..."
-              />
+              {/* Search box */}
+              <div className="relative flex items-center">
+                <Search
+                  strokeWidth={2}
+                  className="absolute left-3 ml-3 text-[#b194d3] cursor-pointer h-[15px] w-[15px]"
+                  onClick={() => console.log("Search clicked")}
+                />
+                <input
+                  type="text"
+                  className="w-[250px] h-[32px] pl-10 pr-3 ms-2 text-sm font-normal rounded-full text-gray-800 border border-gray-200 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
+                  placeholder="Search..."
+                />
+              </div>
             </div>
-          </div>
-
-            
 
             {/* Right Side: Logos */}
             <div className="flex gap-3 items-center">
@@ -155,13 +166,14 @@ const Teams = ({ setActivePage }) => {
               {/* Dropdown */}
               {showMenu && (
                 <div className="absolute right-0 top-full mt-2 w-[151px] rounded-sm border z-30 bg-white text-[#4b5563] shadow-sm shadow-[#662caa4d] p-2">
-                  {/* Only Add People Button */}
                   <div
                     className="flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 p-2"
                     onClick={handleAddPeopleClick}
                   >
                     <img src="/list/pluspro.png" className="h-[25px] w-auto" />
-                    <p className="text-[9px] text-[#4b5563] font-medium">Add People</p>
+                    <p className="text-[9px] text-[#4b5563] font-medium">
+                      Add People
+                    </p>
                   </div>
                 </div>
               )}
@@ -169,7 +181,10 @@ const Teams = ({ setActivePage }) => {
           </div>
 
           {/* MAIN TEAMS CARDS */}
-          <TeamsCard displayDetail={displayDetail} NavigateToDetails={NavigateToDetails} />
+          <TeamsCard
+            displayDetail={displayDetail}
+            NavigateToDetails={NavigateToDetails}
+          />
 
           {/* AddUser Modal */}
           {showAddUserModal && currentUserId && (
@@ -181,7 +196,11 @@ const Teams = ({ setActivePage }) => {
           )}
         </>
       ) : (
-        <OpenTeamDetail NaviagteBacktoTeams={NaviagteBacktoTeams} setActivePage={setActivePage} />
+        <OpenTeamDetail
+          NaviagteBacktoTeams={NaviagteBacktoTeams}
+          setActivePage={setActivePage}
+          selectedMember={selectedMember} // Pass selected member here
+        />
       )}
     </div>
   );
