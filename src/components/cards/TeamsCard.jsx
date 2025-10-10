@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import AddUser from "../../dashboard/home/AddUser";
+import { Link } from "react-router";
 
 const TeamsCard = ({ NavigateToDetails }) => {
   const [profiles, setProfiles] = useState([]);
@@ -86,6 +87,7 @@ const TeamsCard = ({ NavigateToDetails }) => {
       ) : (
         <div className="flex flex-wrap gap-10">
 {profiles.map((profile, index) => (
+   <Link to="/app/teams/openTeam" key={profile.user_id || index}>
   <div
     key={profile.user_id || index}
     onClick={() => NavigateToDetails(profile)} // <-- pass the whole profile
@@ -107,6 +109,7 @@ const TeamsCard = ({ NavigateToDetails }) => {
       />
     </div>
   </div>
+  </Link>
 ))}
 
         </div>

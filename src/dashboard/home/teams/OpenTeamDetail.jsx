@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import MainSideBar from '../../../components/sidebar/MainSideBar';
 import TeamsPageTables from './TeamsPageTables';
 import RemoveUserModal from '../RemoveUserModal';
+import { Link } from 'react-router-dom';
 
 const OpenTeamDetail = ({ NaviagteBacktoTeams, setActivePage, selectedMember, ownerId }) => {
   const [showRemoveModal, setShowRemoveModal] = useState(false);
@@ -23,9 +24,11 @@ const OpenTeamDetail = ({ NaviagteBacktoTeams, setActivePage, selectedMember, ow
             Home
           </p>
           <img src="/list/arrow.png" className="h-[11px] w-auto mt-1" alt="arrow" />
-          <p onClick={NaviagteBacktoTeams} className="font-normal cursor-pointer">
-            Teams
-          </p>
+          <Link to="/app/teams">
+            <p onClick={NaviagteBacktoTeams} className="font-normal cursor-pointer">
+              Teams
+            </p>
+          </Link>
           <img src="/list/arrow.png" className="h-[11px] w-auto mt-1" alt="arrow" />
           <p className="font-semibold text-[#4b5563]">{name}</p>
         </div>

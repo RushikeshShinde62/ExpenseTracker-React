@@ -4,6 +4,7 @@ import TeamsCard from "../../components/cards/TeamsCard";
 import OpenTeamDetail from "./teams/OpenTeamDetail";
 import AddUser from "./AddUser"; // AddUser modal component
 import { supabase } from "@/supabase/SupaBaseClient";
+import { useLocation } from "react-router-dom";
 
 const Teams = ({ setActivePage }) => {
   const [displayDetail, setDisplayDetail] = useState(false);
@@ -34,6 +35,19 @@ const Teams = ({ setActivePage }) => {
 
     getCurrentUser();
   }, []);
+
+const location = useLocation();
+
+// Sync state with URL
+useEffect(() => {
+  if (location.pathname.endsWith("/openTeam")) {
+    setDisplayDetail(true);
+  } else {
+    setDisplayDetail(false);
+    setSelectedMember(null);
+  }
+}, [location.pathname]);
+
 
   // Fetch team members
   const fetchTeamMembers = async (ownerId) => {
@@ -111,7 +125,7 @@ const Teams = ({ setActivePage }) => {
         <>
           {/* HeaderBar */}
           <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)]">
-            <div className="flex gap-3 mx-11 mt-1 text-[15px]">
+            <div className="flex gap-3 mx-11 mt-1 text-[15px]">              
               <p
                 onClick={() => setActivePage("home")}
                 className="font-normal cursor-pointer"
@@ -123,7 +137,7 @@ const Teams = ({ setActivePage }) => {
                 className="h-[11px] w-auto mt-2"
                 alt="arrow"
               />
-              <p className="font-semibold text-[#4b5563]">Teams</p>
+                <p className="font-semibold text-[#4b5563]">Teams</p>
             </div>
             <div>
               <img src="/list/bell.png" className="h-[40px] w-auto mr-6" />
