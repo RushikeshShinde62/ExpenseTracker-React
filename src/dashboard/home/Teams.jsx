@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Search } from "lucide-react";
 import TeamsCard from "../../components/cards/TeamsCard";
 import OpenTeamDetail from "./teams/OpenTeamDetail";
-import AddUser from "./AddUser"; // AddUser modal component
+import AddUser from "./AddUser"; 
 import { supabase } from "@/supabase/SupaBaseClient";
 import { useLocation } from "react-router-dom";
 
