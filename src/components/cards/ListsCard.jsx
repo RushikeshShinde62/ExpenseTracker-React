@@ -42,10 +42,15 @@ const ListsCard = ({ onListClick }) => {
           <p className="text-sm text-gray-500">No lists available.</p>
         ) : (
           lists.map((list) => (
+            <Link
+                to={`/app/bullets/openList`}
+                onClick={() => onListClick(list.id)}
+                >
             <div
               key={list.id}
               className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
             >
+              
               <div>
                 <h1 className="text-[#4b5563] text-[13px] font-bold">
                   {list.name}
@@ -62,16 +67,13 @@ const ListsCard = ({ onListClick }) => {
               </div>
 
               {/* ✅ Fix: Put onClick directly on Link */}
-              <Link
-                to={`/app/bullets/openList`}
-                onClick={() => onListClick(list.id)}
-              >
+              
                 <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px]  text-[#4b5563] font-medium cursor-pointer">
                   <p>View List</p>
                   <ArrowRight className="h-[14px] text-customPurple" />
                 </div>
-              </Link>
             </div>
+              </Link>
           ))
         )}
       </div>
