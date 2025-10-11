@@ -67,7 +67,7 @@ const ListDetails = ({ expenses, list }) => {
       </div>
 
       {/* RIGHT: Details card */}
-      <div className="w-[499px] border border-[#e0d5ee] h-[514px]">
+      <div className="w-[499px] border border-[#e0d5ee] h-[525px]">
         <div className="h-[77px] bg-[#f3eef8] flex justify-between items-center px-7">
           <h2 className="text-[16px] font-semibold text-[#374151]">Details</h2>
           <span className="text-[14px] text-customPurple">

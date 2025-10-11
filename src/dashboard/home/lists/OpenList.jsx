@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import { Link } from "react-router-dom";
 import ListDetails from "./ListDetails";
+import Avatar from "react-avatar";
+import TeamMembersModal from "./TeamMembersModal";
+import AddPeopleModal from "./AddPeopleModal";
 
 
 const OpenList = ({ handleListclick, setActivePage, listId }) => {
@@ -23,9 +26,13 @@ const [addError, setAddError] = useState(null);
 
 
   useEffect(() => {
-    if (listId) fetchListData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listId]);
+  if (listId) {
+    fetchListData();
+    fetchTeamMembers(); // 👈 Load team members as soon as list loads
+  }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [listId]);
+
 
 const fetchTeamMembers = async () => {
   setTeamLoading(true);
@@ -93,7 +100,6 @@ const fetchTeamMembers = async () => {
 
 };
 
-// 
 const fetchTeams = async () => {
   setAddLoading(true);
   setAddError(null);
@@ -242,11 +248,75 @@ const handleAddPeople = async () => {
         </div>
       </div>
 
-      {/* Title + Status */}
-      <div className="flex gap-3 items-center p-4">
-        <h1 className="text-[28px] font-semibold">{list.name} -</h1>
-        <p className="bg-[#e4dbee] text-customPurple w-[110px] h-[30px] text-center rounded-md text-[18px] font-medium">Active</p>
-      </div>
+      {/* Title + Status + Avatars */}
+<div className="flex justify-between items-center p-4">
+  {/* Left: List name + status */}
+  <div className="flex gap-3 items-center">
+    <h1 className="text-[28px] font-semibold">{list.name} -</h1>
+    <p className="bg-[#e4dbee] text-customPurple w-[110px] h-[30px] text-center rounded-md text-[18px] font-medium">
+      Active
+    </p>
+  </div>
+
+  {/* Right: Avatars row */}
+  <div className="flex items-center gap-3">
+    {/* Assigned people avatars */}
+    {teamMembers.length > 0 ? (
+      teamMembers.slice(0, 5).map((member) => (
+        <Avatar
+          key={member.user_id}
+          name={member.username || "User"}
+          round
+          size="40"
+          textSizeRatio={2.5}
+          colors={[
+            "#F8D7DA", // soft pink
+            "#D1ECF1", // light cyan
+            "#D4EDDA", // mint green
+            "#FFF3CD", // pale yellow
+            "#E2E3E5", // soft gray
+            "#E0BBE4", // light lavender
+            "#CDE7BE", // pastel green
+            "#BDE0FE", // baby blue
+            "#FFCAD4", // blush
+          ]}
+          fgColor="black"
+          title={`${member.username} (${member.designation || "—"})`}
+          className="border border-1 cursor-pointer"
+          onClick={() => setShowTeam(true)}
+          
+        />
+
+      ))
+    ) : (
+      <p className="text-gray-400 text-sm">No members</p>
+    )}
+
+    {/* If more than 5 members, show +x */}
+   {teamMembers.length > 5 && (
+    <div
+      className="flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-[#4b5563] font-semibold text-sm cursor-pointer"
+      title={`${teamMembers.length - 5} more members`}
+      onClick={() => setShowTeam(true)}
+    >
+    +{teamMembers.length - 5}
+  </div>
+)}
+
+
+    {/* Add People button as avatar */}
+    <div
+      onClick={() => {
+        setShowAddPeople(true);
+        if (teamList.length === 0) fetchTeams();
+      }}
+      className="cursor-pointer flex items-center justify-center rounded-full border-2 border-[#8b5cf6] text-[#8b5cf6] font-semibold hover:bg-purple-100 transition w-[40px] h-[40px]"
+      title="Add People"
+    >
+      <img src="/public/list/group (2).png" alt="" className="h-5" />
+    </div>
+  </div>
+</div>
 
       {/* Stats */}
       <div className='flex items-center gap-20 p-4'>
@@ -271,95 +341,33 @@ const handleAddPeople = async () => {
         </div>
       </div>
 
-  <div className="flex flex-row gap-4 px-4 mt-3">
-  <button
-    onClick={() => {
-      setShowTeam(!showTeam);
-      if (!showTeam && teamMembers.length === 0) fetchTeamMembers();
-    }}
-    className="bg-purple-200 hover:bg-purple-300 text-[#4b5563] px-4 py-2 rounded-md"
-  >
-    Added People
-  </button>
 
-  <button
-    onClick={() => {
-      setShowAddPeople(true);
-      if (teamList.length === 0) fetchTeams();
-    }}
-    className="bg-purple-200 hover:bg-purple-300 text-[#4b5563] px-4 py-2 rounded-md"
-  >
-    Add People
-  </button>
+
+
+  <div className="flex flex-row gap-4 px-4 mt-3">
+  <div className="flex flex-row gap-4 px-4 mt-3">
 </div>
 
-{showTeam && (
-  <div className="absolute bg-white border mt-2 rounded shadow p-4 z-20 w-[300px]">
-    <h3 className="font-semibold text-md mb-2 text-[#4b5563]">Team Members</h3>
-    {teamLoading && <p>Loading...</p>}
-    {teamError && <p className="text-red-500">{teamError}</p>}
-    <ul>
-      {teamMembers.map((member) => (
-        <li key={member.user_id} className="py-1 border-b text-gray-700">{member.username}</li>
-      ))}
-      {teamMembers.length === 0 && !teamLoading && !teamError && (
-        <li className="text-gray-400">No members</li>
-      )}
-    </ul>
-    <button className="mt-3 text-sm underline text-purple-600" onClick={() => setShowTeam(false)}>
-      Close
-    </button>
-  </div>
-)}
+</div>
 
-{showAddPeople && (
-  <div className="absolute bg-white border mt-2 rounded shadow p-4 z-30 w-[350px]">
-    <h3 className="font-semibold text-md mb-2 text-[#4b5563]">Select Users to Add</h3>
+<TeamMembersModal
+  show={showTeam}
+  onClose={() => setShowTeam(false)}
+  teamMembers={teamMembers}
+  loading={teamLoading}
+  error={teamError}
+/>
 
-    {addLoading && <p>Loading...</p>}
-    {addError && <p className="text-red-500">{addError}</p>}
-
-    <div className="max-h-[250px] overflow-y-auto">
-      {teamList.map((member) => (
-        <label key={member.team_id} className="flex items-center gap-2 py-1">
-          <input
-            type="checkbox"
-            checked={selectedTeams.includes(member.team_id)}
-            onChange={() =>
-              setSelectedTeams((prev) =>
-                prev.includes(member.team_id)
-                  ? prev.filter((id) => id !== member.team_id)
-                  : [...prev, member.team_id]
-              )
-            }
-          />
-          <span className="text-gray-700">{member.username}</span>
-          <span className="text-gray-400 text-xs ml-auto">{member.designation}</span>
-        </label>
-      ))}
-
-      {teamList.length === 0 && !addLoading && (
-        <p className="text-gray-400">No team members found</p>
-      )}
-    </div>
-
-    <div className="flex justify-end gap-3 mt-3">
-      <button
-        onClick={() => setShowAddPeople(false)}
-        className="text-sm underline text-gray-500"
-      >
-        Cancel
-      </button>
-      <button
-        onClick={handleAddPeople}
-        disabled={addLoading || selectedTeams.length === 0}
-        className="bg-purple-200 hover:bg-purple-300 text-[#4b5563] px-3 py-1 rounded-md text-sm"
-      >
-        {addLoading ? "Adding..." : "Add"}
-      </button>
-    </div>
-  </div>
-)}
+<AddPeopleModal
+  show={showAddPeople}
+  onClose={() => setShowAddPeople(false)}
+  onAdd={handleAddPeople}
+  loading={addLoading}
+  error={addError}
+  teamList={teamList}
+  selectedTeams={selectedTeams}
+  setSelectedTeams={setSelectedTeams}
+/>
 
 
 
