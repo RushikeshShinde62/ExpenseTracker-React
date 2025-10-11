@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import AddUser from "../../dashboard/home/AddUser";
 import { Link } from "react-router";
+import Skeleton from 'react-loading-skeleton'
+import 'react-loading-skeleton/dist/skeleton.css'
 
 const TeamsCard = ({ NavigateToDetails }) => {
   const [profiles, setProfiles] = useState([]);
@@ -69,7 +71,28 @@ const TeamsCard = ({ NavigateToDetails }) => {
   const handleCancelAddUser = () => setShowAddUserModal(false);
   const toggleMenu = () => setShowMenu((prev) => !prev);
 
-  if (loading) return <div className="flex items-center justify-center p-10"><p className="text-gray-600">Loading team members...</p></div>;
+if (loading)
+  return (
+    <div className="p-2 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  {[...Array(4)].map((_, i) => (
+    <div
+      key={i}
+      className="border border-[#e0d5ee] h-[100px] bg-white rounded-[10px] relative p-4 flex gap-2 "
+    >
+      <Skeleton circle width={40} height={40} />
+      <div className="flex flex-col flex-1">
+        <Skeleton width="50%" height={15} />
+        <div className="-gap-10">
+          <Skeleton width="25%" height={12} />
+          <Skeleton width="25%" height={10} />
+        </div>
+      </div>
+
+      
+    </div>
+  ))}
+</div>
+  );
   if (error) return <div className="flex items-center justify-center p-10"><p className="text-red-600">Error: {error}</p></div>;
 
   return (
