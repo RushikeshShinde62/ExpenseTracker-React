@@ -15,102 +15,102 @@ function Signup() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
 
-  const handleSignup = async (e) => {
-    e.preventDefault();
-    setError('');
-    setSuccess('');
-    setLoading(true);
+const handleSignup = async (e) => {
+  e.preventDefault();
+  setError('');
+  setSuccess('');
+  setLoading(true);
 
-    // Validate passwords match
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
+  // Validate passwords match
+  if (password !== confirmPassword) {
+    setError('Passwords do not match');
+    setLoading(false);
+    return;
+  }
+
+  // Validate password strength
+  if (password.length < 6) {
+    setError('Password must be at least 6 characters long');
+    setLoading(false);
+    return;
+  }
+
+  // Validate username
+  if (username.trim().length < 2) {
+    setError('Username must be at least 2 characters long');
+    setLoading(false);
+    return;
+  }
+
+  try {
+    // 1. Create user in Supabase Auth
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: {
+        data: {
+          username: username.trim(),
+        },
+      },
+    });
+    
+    if (error) {
+      setError(error.message);
       setLoading(false);
       return;
     }
 
-    // Validate password strength
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long');
-      setLoading(false);
-      return;
-    }
+    const user = data?.user;
+    if (user) {
+      // 2. Insert into profiles table using 'user_id' as the primary key
+      const { error: insertError } = await supabase
+        .from('profiles')
+        .insert([
+          {
+            user_id: user.id,  // Use 'user_id' for primary key
+            username: username.trim(),
+            email: email.trim(),
+          },
+        ]);
 
-    // Validate username
-    if (username.trim().length < 2) {
-      setError('Username must be at least 2 characters long');
-      setLoading(false);
-      return;
-    }
+      if (insertError) {
+        console.error('Profile insert error:', insertError);
 
-    try {
-      // 1. Create user in Supabase Auth
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: {
-          data: {
-            username: username.trim()
-          }
-        }
-      });
-        console.log(data);
-      if (error) {
-        console.error("Signup error:", error.message);
-        
-        setError(error.message);
-        setLoading(false);
-        return;
-      }
-
-      const user = data?.user;
-      if (user) {
-        // 2. Insert into profiles table
-        const { error: insertError } = await supabase
-          .from("profiles")
-          .insert([
-            {
-              id: user.id,
-              username: username.trim(),
-              email: email.trim(),
-            },
-          ]);
-
-        if (insertError) {
-          console.error("Profile insert error:", insertError);
-          
-          // More specific error handling
-          if (insertError.code === '23505') { // Unique constraint violation
-            if (insertError.message.includes('username')) {
-              setError("Username already taken. Please choose another.");
-            } else if (insertError.message.includes('email')) {
-              setError("Email already registered. Please use a different email.");
-            } else {
-              setError("Account already exists with these details.");
-            }
+        // Handle specific errors like unique constraints
+        if (insertError.code === '23505') {
+          if (insertError.message.includes('username')) {
+            setError('Username already taken. Please choose another.');
+          } else if (insertError.message.includes('email')) {
+            setError('Email already registered. Please use a different email.');
           } else {
-            setError(`Profile creation failed: ${insertError.message}`);
+            setError('Account already exists with these details.');
           }
         } else {
-          setSuccess("Confirmation email sent! Please check your inbox.");
-          // Clear form
-          setEmail('');
-          setPassword('');
-          setConfirmPassword('');
-          setUsername('');
-          
-          // Navigate after a short delay to show success message
-          setTimeout(() => {
-            navigate('/confirm');
-          }, 2000);
+          setError(`Profile creation failed: ${insertError.message}`);
         }
+      } else {
+        setSuccess('Confirmation email sent! Please check your inbox.');
+
+        // Clear form
+        setEmail('');
+        setPassword('');
+        setConfirmPassword('');
+        setUsername('');
+
+        // Navigate after a short delay to show success message
+        setTimeout(() => {
+          navigate('/confirm');
+        }, 2000);
       }
-    } catch (err) {
-      console.error("Unexpected error:", err);
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setLoading(false);
     }
-  };
+  } catch (err) {
+    console.error('Unexpected error:', err);
+    setError('Something went wrong. Please try again.');
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const togglePasswordVisibility = () => {
     setShowPassword(true);
