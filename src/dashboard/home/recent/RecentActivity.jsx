@@ -129,7 +129,7 @@ const RecentActivity = () => {
                   ))
                 : expenses.length > 0
                 ? expenses.slice(0, 5).map((expense) => (
-                    <tr key={expense.id} className="hover:bg-[#f9f5ff] ">
+                    <tr key={expense.id}>
                       <td className="text-left px-4 text-sm py-2 ">
                         <Link
                           to={`/app/bullets/openList/${expense.id}`}
