@@ -63,8 +63,8 @@ export default function HomePage() {
     <div className="w-full">
       <div className="flex justify-between items-center gap-5 -mt-7 ml-4">
         <div className="flex items-center gap-1 flex-1">
-          <p className="text-sm md:text-[28px] font-semibold">Hi ! {userName},</p>
-          <p className="font-normal text-sm md:text-[20px] text-customPurple mt-2">
+          <p className="text-sm md:text-[28px] font-semibold text-[#1A1F2C]">Hi ! {userName},</p>
+          <p className="font-light text-sm md:text-[20px] text-customPurple mt-2">
             how do we help you today ?
           </p>
 
@@ -111,7 +111,7 @@ export default function HomePage() {
               to={btn.path}
               className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer transition-colors ${
                 activeTab === btn.path 
-                  ? 'bg-gray-400 text-white border-customPurple' 
+                  ? 'text-black' 
                   : 'hover:bg-gray-50'
               }`}
             >

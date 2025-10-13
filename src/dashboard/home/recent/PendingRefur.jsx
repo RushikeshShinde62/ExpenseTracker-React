@@ -82,8 +82,8 @@ const PendingRefur = () => {
     <div className="p-5 flex-col lg:flex-row flex justify-between mb-3">
       {/* ==================== Pending Reimbursements Table ==================== */}
       <div>
-        <div className="flex justify-between w-[630px] items-center mb-3">
-          <h1 className="text-[16px] text-[#662caa] font-light">Pending Reimbursements</h1>
+        <div className="flex justify-between w-[645px] items-center mb-3">
+          <h1 className="text-[16px]  font-light">Pending Reimbursements</h1>
           <Btn1 />
         </div>
 
@@ -143,7 +143,7 @@ const PendingRefur = () => {
 
       {/* ==================== Expenses This Week Chart ==================== */}
       <div>
-        <h1 className="text-[16px] text-[#662caa] font-light mb-3">
+        <h1 className="text-[16px] text-[#4B5563] font-light mb-3">
           Expenses This Week
         </h1>
         <div className="outer-box">
