@@ -102,17 +102,17 @@ const RecentActivity = () => {
     <div className="flex flex-col justify-start lg:flex-row lg:justify-between gap-14 3xl:w-[1400px] p-5">
       {/* ====================== Recent List ====================== */}
       <div>
-        <div className="flex justify-between w-[630px] items-center mb-3">
-          <h1 className="text-[16px] text-[#662caa] font-light">Recent List</h1>
+        <div className="flex justify-between w-[645px] items-center mb-3">
+          <h1 className="text-[16px] text-[#4B5563] font-light">Recent List</h1>
           <Btn1 />
         </div>
 
         <div className="overflow-x-auto">
-          <table className="table border-2 border-[#e0d5ee] w-[647px] h-[287px]">
+          <table className="table border-2 border-[#e0d5ee] w-[647px] h-[294px]">
             <thead>
               <tr className="bg-[#f3eef8] text-[14px] text-[#4b5563] font-semibold">
-                <th className="text-left">Recent List</th>
-                <th className="text-right">Price</th>
+                <th className="text-left text-[17px]">Recent List</th>
+                <th className="text-right px-6">Price</th>
               </tr>
             </thead>
             <tbody className="bg-white">
@@ -129,19 +129,19 @@ const RecentActivity = () => {
                   ))
                 : expenses.length > 0
                 ? expenses.slice(0, 5).map((expense) => (
-                    <tr key={expense.id} className="hover:bg-[#f9f5ff]">
-                      <td className="text-left px-3 py-2">
+                    <tr key={expense.id} className="hover:bg-[#f9f5ff] ">
+                      <td className="text-left px-4 text-sm py-2 ">
                         <Link
                           to={`/app/bullets/openList/${expense.id}`}
-                          className="text-[#4b5563] hover:text-[#662caa] cursor-pointer"
+                          className="text-[#4B5563] hover:text-[#662caa] cursor-pointer"
                         >
                           {expense.name}
                         </Link>
                       </td>
-                      <td className="text-right px-3 py-2">
+                      <td className="text-right px-6 text-sm py-2">
                         <Link
                           to={`/app/bullets/openList/${expense.id}`}
-                          className="text-[#4b5563] hover:text-[#662caa] cursor-pointer"
+                          className="text-[#4B5563] hover:text-[#662caa] cursor-pointer"
                         >
                           Rs.{expense.total}
                         </Link>
@@ -163,7 +163,7 @@ const RecentActivity = () => {
       {/* ====================== Recent Activity ====================== */}
       <div>
         <div className="flex justify-between w-[630px] items-center mb-3">
-          <h1 className="text-[16px] text-[#662caa] font-light">Recent Activity</h1>
+          <h1 className="text-[16px] text-[#4B5563] font-light">Recent Activity</h1>
           <Btn1 />
         </div>
 
@@ -184,10 +184,10 @@ const RecentActivity = () => {
                       key={log.id}
                       className="text-sm border border-[#e0d5ee]"
                     >
-                      <td className="px-4 py-2 text-[11px] font-medium">
+                      <td className="px-4 py-2 align-top text-sm">
                         <Link
                           to={`/app/bullets/openList/${log.listId}`}
-                          className="text-[#4b5563] hover:text-[#662caa]  cursor-pointer"
+                          className="text-[#4B5563] hover:text-[#662caa]  cursor-pointer"
                         >
                           {log.time}
                         </Link>
@@ -195,7 +195,7 @@ const RecentActivity = () => {
                       <td className="px-4 py-2 text-[13px]">
                         <Link
                           to={`/app/bullets/openList/${log.listId}`}
-                          className="text-[#4b5563] hover:text-[#662caa]  cursor-pointer"
+                          className="text-[#4B5563] text-sm hover:text-[#662caa]  cursor-pointer"
                         >
                           {log.mainMessage}
                           <br />
@@ -205,11 +205,15 @@ const RecentActivity = () => {
                     </tr>
                   ))
                 : (
-                  <tr>
-                    <td colSpan="2" className="text-center text-gray-500 px-4 py-2">
-                      No recent activity found
-                    </td>
-                  </tr>
+                   <>
+                    {[...Array(5)].map((_, i) => (
+                      <tr key={`empty-${i}`} className="border border-[#e0d5ee]">
+                        <td colSpan="2" className="px-4 py-3 text-center text-gray-300">
+                          &nbsp; 
+                        </td>
+                      </tr>
+                    ))}
+                  </>
                 )}
             </tbody>
           </table>
