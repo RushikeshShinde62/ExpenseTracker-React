@@ -75,7 +75,7 @@ const router = createBrowserRouter([
           },
           { path: "bullets", element: <Bullets />, 
             children: [
-              { path: "openList", element: <OpenList /> },
+              { path: "openList/:listId", element: <OpenList /> },
             ]
           },
           { path: "teams", element: <Teams />,

@@ -259,7 +259,7 @@ const handleAddPeople = async () => {
   </div>
 
   {/* Right: Avatars row */}
-  <div className="flex items-center gap-3">
+  <div className="flex items-center gap-2">
     {/* Assigned people avatars */}
     {teamMembers.length > 0 ? (
       teamMembers.slice(0, 5).map((member) => (
@@ -267,19 +267,21 @@ const handleAddPeople = async () => {
           key={member.user_id}
           name={member.username || "User"}
           round
-          size="40"
+          size="34"
           textSizeRatio={2.5}
           colors={[
-            "#F8D7DA", // soft pink
-            "#D1ECF1", // light cyan
-            "#D4EDDA", // mint green
-            "#FFF3CD", // pale yellow
-            "#E2E3E5", // soft gray
-            "#E0BBE4", // light lavender
-            "#CDE7BE", // pastel green
-            "#BDE0FE", // baby blue
-            "#FFCAD4", // blush
+            "#fdebec", // softer pink
+            "#e8f7fa", // very light cyan
+            "#ecf8f0", // pale mint green
+            "#fdf8e9", // extra light yellow
+            "#f2f2f3", // lighter gray
+            "#f6e9f7", // pale lavender
+            "#f0faeb", // light pastel green
+            "#eaf2fb", // soft baby blue
+            "#fdeef1", // lighter blush
+            "#f9f5ff"  // very light purple
           ]}
+          textColor="black"
           fgColor="black"
           title={`${member.username} (${member.designation || "—"})`}
           className="border border-1 cursor-pointer"
@@ -295,7 +297,7 @@ const handleAddPeople = async () => {
     {/* If more than 5 members, show +x */}
    {teamMembers.length > 5 && (
     <div
-      className="flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 text-[#4b5563] font-semibold text-sm cursor-pointer"
+      className="flex items-center justify-center w-9 h-9 rounded-full bg-purple-100 text-[#4b5563] font-semibold text-sm cursor-pointer mr-3"
       title={`${teamMembers.length - 5} more members`}
       onClick={() => setShowTeam(true)}
     >
@@ -310,10 +312,10 @@ const handleAddPeople = async () => {
         setShowAddPeople(true);
         if (teamList.length === 0) fetchTeams();
       }}
-      className="cursor-pointer flex items-center justify-center rounded-full border-2 border-[#8b5cf6] text-[#8b5cf6] font-semibold hover:bg-purple-100 transition w-[40px] h-[40px]"
+      className="cursor-pointer flex items-center justify-center rounded-full border-2 border-[#8b5cf6] text-[#8b5cf6] font-semibold hover:bg-purple-100 transition w-[35px] h-[35px]"
       title="Add People"
     >
-      <img src="/public/list/group (2).png" alt="" className="h-5" />
+      <img src="/list/group (2).png" alt="" className="h-5" />
     </div>
   </div>
 </div>

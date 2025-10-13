@@ -1,11 +1,11 @@
 import { Search } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom"; // ✅ added useParams
 import ListsCard from "../../components/cards/ListsCard";
 import ClosedCard from "../../components/cards/ClosedCard";
 import OpenList from "../../dashboard/home/lists/OpenList";
 import { supabase } from "@/supabase/SupaBaseClient";
-import AddUser from "./AddUser"; 
+import AddUser from "./AddUser";
 
 const Bullets = ({ setActivePage }) => {
   const [showMenu, setShowMenu] = useState(false);
@@ -14,7 +14,7 @@ const Bullets = ({ setActivePage }) => {
   const [activeCount, setActiveCount] = useState(0);
   const [totalCash, setTotalCash] = useState(0);
   const [showAddUserModal, setShowAddUserModal] = useState(false);
-  const [currentUserId, setCurrentUserId] = useState(null); // ← NEW: Store logged-in user's ID
+  const [currentUserId, setCurrentUserId] = useState(null);
   const [users, setUsers] = useState([
     { id: 1, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
     { id: 2, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
@@ -23,8 +23,9 @@ const Bullets = ({ setActivePage }) => {
 
   const menuRef = useRef(null);
   const location = useLocation();
+  const { listId } = useParams(); // ✅ NEW: get listId from URL
 
-  // ✅ NEW: Fetch current logged-in user's ID
+  // ✅ Fetch current logged-in user's ID
   useEffect(() => {
     const getCurrentUser = async () => {
       const {
@@ -49,13 +50,16 @@ const Bullets = ({ setActivePage }) => {
     getCurrentUser();
   }, []);
 
-  // ✅ Sync with URL: if we are back at /app/bullets → hide OpenList
+  // ✅ Sync with URL — works for both programmatic & manual navigation
   useEffect(() => {
-    if (location.pathname === "/app/bullets") {
+    if (listId) {
+      setSelectedListId(listId);
+      setShowOpenList(true);
+    } else {
       setShowOpenList(false);
       setSelectedListId(null);
     }
-  }, [location]);
+  }, [listId]);
 
   const toggleMenu = () => {
     setShowMenu((prev) => !prev);
@@ -66,16 +70,13 @@ const Bullets = ({ setActivePage }) => {
     setShowOpenList(true);
   };
 
-  // Handle Add People button click
   const handleAddPeopleClick = () => {
     console.log("Add People Clicked");
     setShowAddUserModal(true);
   };
 
-  // Handle saving new user
   const handleSaveUser = (newUserData) => {
     console.log("New User Added from Edge Function:", newUserData);
-    
     const newUser = {
       id: users.length + 1,
       name: newUserData.username || newUserData.name,
@@ -87,7 +88,6 @@ const Bullets = ({ setActivePage }) => {
     setShowAddUserModal(false);
   };
 
-  // Handle cancelling add user
   const handleCancelAddUser = () => {
     setShowAddUserModal(false);
   };
@@ -96,10 +96,7 @@ const Bullets = ({ setActivePage }) => {
   useEffect(() => {
     const fetchListStats = async () => {
       try {
-        const { data, error } = await supabase
-          .from("lists")
-          .select("id, budget");
-
+        const { data, error } = await supabase.from("lists").select("id, budget");
         if (error) throw error;
 
         setActiveCount(data.length);
@@ -117,7 +114,7 @@ const Bullets = ({ setActivePage }) => {
     <div>
       {!showOpenList ? (
         <>
-          {/* ================= HeaderBar ================= */}
+          {/* ===== HeaderBar ===== */}
           <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)]">
             <div className="flex gap-3 mx-11 mt-1 text-[15px]">
               <Link to="/app/home">
@@ -142,7 +139,7 @@ const Bullets = ({ setActivePage }) => {
             </div>
           </div>
 
-          {/* ================= Lists AND SEARCHBAR ================= */}
+          {/* ===== Lists AND SEARCHBAR ===== */}
           <div className="flex items-center gap-3">
             <h1 className="text-[28px] font-semibold p-3">Lists</h1>
             <div className="relative flex items-center mt-7 mb-5 max-w-[306px]">
@@ -158,7 +155,7 @@ const Bullets = ({ setActivePage }) => {
             </div>
           </div>
 
-          {/* ================= Active Cash ================= */}
+          {/* ===== Active Cash ===== */}
           <div className="p-3 flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3">
@@ -191,7 +188,7 @@ const Bullets = ({ setActivePage }) => {
             </div>
           </div>
 
-          {/* ================= Options Menu ================= */}
+          {/* ===== Options Menu ===== */}
           {showMenu && (
             <div className="flex justify-end mr-[120px]">
               <div className="absolute w-[151px] h-[202px] rounded-sm border z-30 bg-white text-[#4b5563] shadow-sm shadow-[#662caa4d]">
@@ -223,10 +220,10 @@ const Bullets = ({ setActivePage }) => {
             </div>
           )}
 
-          {/* ================= Active Lists ================= */}
+          {/* ===== Active Lists ===== */}
           <ListsCard onListClick={handleListClick} />
 
-          {/* ================= Closed Lists ================= */}
+          {/* ===== Closed Lists ===== */}
           <div className="flex items-center gap-3 p-3">
             <h1 className="text-[18px] font-semibold">Closed</h1>
             <h1 className="bg-gray-400 rounded-full h-[25px] w-[25px] text-center">
@@ -235,17 +232,18 @@ const Bullets = ({ setActivePage }) => {
           </div>
           <div className="text-[16px] mx-3 -mt-3 flex gap-2">
             <div className="font-normal text-gray-600 mt-2">Total Cash :</div>
-            <div className="font-semibold mt-2 text-[#4b5563]">Rs 20,000/-</div>
+            <div className="font-semibold mt-2 text-[#4b5563]">
+              Rs 20,000/-
+            </div>
           </div>
 
           <div className="mt-3">
             <ClosedCard />
           </div>
 
-          {/* ✅ UPDATED: Now passes ownerUserId prop */}
           {showAddUserModal && currentUserId && (
-            <AddUser 
-              onSave={handleSaveUser} 
+            <AddUser
+              onSave={handleSaveUser}
               onCancel={handleCancelAddUser}
               ownerUserId={currentUserId}
             />

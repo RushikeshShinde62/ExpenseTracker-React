@@ -3,12 +3,11 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import { Link } from "react-router-dom";
 
-// ✅ Accept only one prop: onListClick
 const ListsCard = ({ onListClick }) => {
   const [lists, setLists] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // ✅ Fetch lists only
+  // ✅ Fetch lists
   const fetchLists = async () => {
     const { data, error } = await supabase
       .from("lists")
@@ -33,8 +32,8 @@ const ListsCard = ({ onListClick }) => {
 
   return (
     <div>
-      {/* ================= Lists Section ================= */}
       <h2 className="text-lg font-semibold mb-3">Lists</h2>
+
       <div className="flex flex-wrap gap-6 w-full">
         {loading ? (
           <p className="text-sm text-gray-500">Loading lists...</p>
@@ -43,14 +42,11 @@ const ListsCard = ({ onListClick }) => {
         ) : (
           lists.map((list) => (
             <Link
-                to={`/app/bullets/openList`}
-                onClick={() => onListClick(list.id)}
-                >
-            <div
               key={list.id}
-              className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
+              to={`/app/bullets/openList/${list.id}`}  // ✅ dynamic route
+              onClick={() => onListClick?.(list.id)}   // optional callback
+              className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md hover:shadow-md transition-shadow"
             >
-              
               <div>
                 <h1 className="text-[#4b5563] text-[13px] font-bold">
                   {list.name}
@@ -66,14 +62,11 @@ const ListsCard = ({ onListClick }) => {
                 </p>
               </div>
 
-              {/* ✅ Fix: Put onClick directly on Link */}
-              
-                <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px]  text-[#4b5563] font-medium cursor-pointer">
-                  <p>View List</p>
-                  <ArrowRight className="h-[14px] text-customPurple" />
-                </div>
-            </div>
-              </Link>
+              <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px] text-[#4b5563] font-medium">
+                <p>View List</p>
+                <ArrowRight className="h-[14px] text-customPurple" />
+              </div>
+            </Link>
           ))
         )}
       </div>
