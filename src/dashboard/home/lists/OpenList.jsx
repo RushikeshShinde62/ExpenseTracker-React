@@ -233,7 +233,7 @@ const handleAddPeople = async () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Breadcrumb bar */}
-      <div className="flex justify-between -mt-[21px] -ml-8 border border-[#E4E4E4] items-center h-[60px] bg-white w-[calc(100vw-70px)]">
+      <div className="flex justify-between -mt-[21px] -ml-8 border border-b-[#E4E4E4] items-center h-[60px] bg-white w-[calc(99vw-70px)]">
         <div className="flex gap-3 mx-11 mt-1 text-[15px]">
           <Link to="/app/home">
           <p onClick={() => setActivePage("home")} className="font-light text-[#4B5563] text-sm cursor-pointer">Home</p>
@@ -253,9 +253,9 @@ const handleAddPeople = async () => {
       {/* Title + Status + Avatars */}
 <div className="flex justify-between items-center p-4">
   {/* Left: List name + status */}
-  <div className="flex gap-3 items-center">
-    <h1 className="text-[28px] font-semibold">{list.name} -</h1>
-    <p className="bg-[#e4dbee] text-customPurple w-[110px] h-[30px] text-center rounded-md text-[18px] font-medium">
+  <div className="flex gap-3 items-center font-semibold h-[32px]">
+    <h1 className="text-[28px] text-[#1A1F2C]">{list.name} -</h1>
+    <p className="bg-[#662CAA26] text-customPurple w-[110px] h-[30px] text-center rounded-md text-[18px] opacity-100">
       Active
     </p>
   </div>
@@ -273,23 +273,23 @@ const handleAddPeople = async () => {
 
       {/* Stats */}
       <div className='flex items-center gap-20 p-4'>
-        <div className='flex gap-2 text-[#4b5563]'>
+        <div className='flex gap-2 text-[#4B5563]'>
           <p className='text-[15px]'>Total Cash :</p>
-          <p className='font-medium'>Rs {list.totalSpent ? Number(list.totalSpent).toLocaleString() : 0}/-</p>
+          <p className='font-semibold'>Rs {list.totalSpent ? Number(list.totalSpent).toLocaleString() : 0}/-</p>
         </div>
-        <div className='flex gap-2 text-[#4b5563]'>
+        <div className='flex gap-2 text-[#4B5563]'>
           <p className='text-[15px]'>Budget :</p>
-          <p className='font-medium'>Rs {list.budget ? Number(list.budget).toLocaleString() : 0}/-</p>
+          <p className='font-semibold'>Rs {list.budget ? Number(list.budget).toLocaleString() : 0}/-</p>
         </div>
       </div>
 
       <div className='flex items-center gap-20 ml-4'>
-        <div className='flex gap-2 text-[#4b5563] font-normal'>
+        <div className='flex gap-2 text-[#4B5563]'>
           <p className='text-[15px]'>Dated :</p>
           <p>{list.created_at ? new Date(list.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</p>
         </div>
-        <div className='flex gap-2 font-normal text-[#4b5563]'>
-          <p className='text-[15px]'>Last Added :</p>
+        <div className='flex gap-2 font-normal text-[#4B5563]'>
+          <p className='text-[15px] text-semibold'>Last Added :</p>
           <p>{list.lastAdded ? new Date(list.lastAdded).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</p>
         </div>
       </div>
@@ -327,7 +327,7 @@ const handleAddPeople = async () => {
 
 
       {/* Purple line */}
-      <div className='max-w-full mx-4 mt-3 bg-[#cfbee3] h-[1px]'></div>
+      <div className='max-w-full mx-4 bg-[#662CAA4D] h-[1px]'></div>
 
       <ListDetails expenses={expenses} list={list} />
 
