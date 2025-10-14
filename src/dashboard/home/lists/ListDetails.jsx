@@ -5,27 +5,27 @@ const ListDetails = ({ expenses, list }) => {
     <div className="flex items-center gap-5">
       {/* LEFT: Table */}
       <div className="overflow-x-auto p-4 mt-6">
-        <table className="table-fixed border border-[#e0d5ee] w-[762px] h-[514px]">
+        <table className="table-fixed border border-[#662CAA33] w-[762px] h-[514px]">
           <thead>
-            <tr className="bg-[#f3eef8] text-[14px] h-[40px] text-[#4b5563] font-semibold">
-              <th className="border border-[#e0d5ee]">Date</th>
-              <th className="border border-[#e0d5ee]">Category</th>
-              <th className="border border-[#e0d5ee]">Amount</th>
-              <th className="border border-[#e0d5ee]">Logged By</th>
+            <tr className="bg-[#662CAA14] text-[14px] h-[40px] text-[#4B5563] font-semibold">
+              <th className="border border-[#E6E6E6]">Date</th>
+              <th className="border border-[#E6E6E6]">Category</th>
+              <th className="border border-[#E6E6E6]">Amount</th>
+              <th className="border border-[#E6E6E6]">Logged By</th>
             </tr>
           </thead>
-          <tbody className="bg-white text-[14px] text-[#4b5563]">
+          <tbody className="bg-white text-[14px] text-[#4B5563]">
             {expenses.length > 0 ? (
               expenses.map((exp) => (
-                <tr key={exp.id} className="text-center">
-                  <td className="border border-[#e0d5ee]">
+                <tr key={exp.id} className="text-center text-[#4B5563]">
+                  <td className="border border-[#E6E6E6]">
                     {exp.created_at
                       ? new Date(exp.created_at).toLocaleDateString("en-GB")
                       : "—"}
                   </td>
-                  <td className="border border-[#e0d5ee]">{exp.categoryName}</td>
-                  <td className="border border-[#e0d5ee]">Rs.{exp.amount}</td>
-                  <td className="border border-[#e0d5ee]">{exp.username}</td>
+                  <td className="border border-[#E6E6E6]">{exp.categoryName}</td>
+                  <td className="border border-[#E6E6E6] text-[#662CAA]">Rs.{exp.amount}</td>
+                  <td className="border border-[#E6E6E6]">{exp.username}</td>
                 </tr>
               ))
             ) : (
@@ -44,10 +44,10 @@ const ListDetails = ({ expenses, list }) => {
               expenses.length < 10 &&
               Array.from({ length: 10 - expenses.length }).map((_, i) => (
                 <tr key={`empty-${i}`}>
-                  <td className="border border-[#e0d5ee]">&nbsp;</td>
-                  <td className="border border-[#e0d5ee]">&nbsp;</td>
-                  <td className="border border-[#e0d5ee]">&nbsp;</td>
-                  <td className="border border-[#e0d5ee]">&nbsp;</td>
+                  <td className="border border-[#E6E6E6]">&nbsp;</td>
+                  <td className="border border-[#E6E6E6]">&nbsp;</td>
+                  <td className="border border-[#E6E6E6]">&nbsp;</td>
+                  <td className="border border-[#E6E6E6]">&nbsp;</td>
                 </tr>
               ))}
           </tbody>
@@ -55,21 +55,21 @@ const ListDetails = ({ expenses, list }) => {
 
         {/* Pagination footer */}
         <div className="flex justify-end items-center gap-6 mt-4 text-sm cursor-pointer text-[#4b5563]">
-          <button>{"<"}</button>
-          <span className="px-2 font-semibold">1</span>
-          <span>2</span>
-          <span>3</span>
-          <span>...</span>
-          <span>9</span>
-          <span>10</span>
-          <button>{">"}</button>
+          <button><img src="/list/arrow.png" alt="back" className="h-3 w-2 scale-x-[-1]"/></button>
+          <span className="px-2 font-semibold text-[#4B5563] border-b-1 ">1</span>
+          <span className="text-[#4B5563]">2</span>
+          <span className="text-[#4B5563]">3</span>
+          <span className="text-[#4B5563]">...</span>
+          <span className="text-[#4B5563]">9</span>
+          <span className="text-[#4B5563]">10</span>
+          <button><img src="/list/arrow.png" alt="back" className="h-3 w-2"/></button>
         </div>
       </div>
 
       {/* RIGHT: Details card */}
-      <div className="w-[499px] border border-[#e0d5ee] h-[525px]">
-        <div className="h-[77px] bg-[#f3eef8] flex justify-between items-center px-7">
-          <h2 className="text-[16px] font-semibold text-[#374151]">Details</h2>
+      <div className="border border-[#662CAA33] h-[515px] w-[499px] -mt-3 pb-1">
+        <div className="h-[65px] bg-[#662CAA14] flex justify-between items-center px-7">
+          <h2 className="text-[16px] font-semibold text-[#4B5563]">Details</h2>
           <span className="text-[14px] text-customPurple">
             {expenses[0]?.created_at
               ? new Date(expenses[0].created_at).toLocaleDateString("en-GB", {
@@ -90,21 +90,21 @@ const ListDetails = ({ expenses, list }) => {
         <div className="text-[#4b5563] text-[12px] p-7 flex flex-col gap-6">
           <div className="grid grid-cols-3 text-center items-center">
             <span>Amount</span>
-            <span>—</span>
-            <span className="font-semibold">
+            <span className="text-[#4B5563]">—</span>
+            <span className="font-semibold font-normal text-[#4B5563]">
               Rs.{expenses[0]?.amount ?? list.totalSpent ?? 0}/-
             </span>
           </div>
 
           <div className="grid grid-cols-3 text-center items-center">
             <span>By User</span>
-            <span>—</span>
+            <span className="text-[#4B5563]">—</span>
             <span className="font-semibold">{expenses[0]?.username ?? "—"}</span>
           </div>
 
           <div className="grid grid-cols-3 text-center items-center">
             <span>Category</span>
-            <span>—</span>
+            <span className="text-[#4B5563]">—</span>
             <span className="font-semibold">
               {expenses[0]?.categoryName ?? "—"}
             </span>
@@ -112,7 +112,7 @@ const ListDetails = ({ expenses, list }) => {
 
           <div className="grid grid-cols-3 text-center items-center">
             <span>Description</span>
-            <span>—</span>
+            <span className="text-[#4B5563]">—</span>
             <span className="font-semibold">
               {expenses[0]?.details ?? "—"}
             </span>
@@ -120,7 +120,7 @@ const ListDetails = ({ expenses, list }) => {
 
           <div className="grid grid-cols-3 text-center items-center">
             <span>Type</span>
-            <span>—</span>
+            <span className="text-[#4B5563]">—</span>
             <span className="font-semibold">Automatic</span>
           </div>
 

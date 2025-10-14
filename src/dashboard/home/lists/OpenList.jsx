@@ -2,9 +2,11 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import { Link } from "react-router-dom";
 import ListDetails from "./ListDetails";
-import Avatar from "react-avatar";
-import TeamMembersModal from "./TeamMembersModal";
-import AddPeopleModal from "./AddPeopleModal";
+import TeamMembersModal from "./modal/TeamMembersModal";
+import AddPeopleModal from "./modal/AddPeopleModal";
+import TeamAvatars from "./modal/TeamAvatars";
+import ExportButtons from "./excel/ExportButtons";
+
 
 
 const OpenList = ({ handleListclick, setActivePage, listId }) => {
@@ -182,7 +184,7 @@ const handleAddPeople = async () => {
       // Fetch expenses for this list
       const { data: expData, error: expError } = await supabase
         .from("expenses")
-        .select("id, amount, created_at, details, user_id, cat_id, list_name")
+        .select("id, amount, created_at, expense_date, details, user_id, cat_id, list_name")
         .eq("user_id", listData.user_id)
         .eq("list_name", listData.name)
         .order("created_at", { ascending: false });
@@ -231,117 +233,68 @@ const handleAddPeople = async () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Breadcrumb bar */}
-      <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white w-[calc(100vw-70px)]">
+      <div className="flex justify-between -mt-[21px] -ml-8 border border-b-[#E4E4E4] items-center h-[60px] bg-white w-[calc(99vw-70px)] border-t border-l border-b border-r-0">
         <div className="flex gap-3 mx-11 mt-1 text-[15px]">
           <Link to="/app/home">
-          <p onClick={() => setActivePage("home")} className="font-normal cursor-pointer">Home</p>
+          <p onClick={() => setActivePage("home")} className="font-light text-[#4B5563] text-sm cursor-pointer">Home</p>
           </Link>
-          <img src="/list/arrow.png" className="h-[11px] w-auto mt-2" alt="arrow" />
+          <img src="/list/arrow.png" className="h-[10px] w-auto mt-1" alt="arrow" />
           <Link to="/app/bullets">
-          <p onClick={handleListclick} className="font-semibold text-[#4b5563] cursor-pointer">Lists</p>
+          <p onClick={handleListclick} className="font-light text-[#4B5563] text-sm cursor-pointer">Lists</p>
           </Link>
-          <img src="/list/arrow.png" className="h-[11px] w-auto mt-2" alt="arrow" />
+          <img src="/list/arrow.png" className="h-[10px] w-auto mt-1" alt="arrow" />
           <p className="font-semibold text-[#4b5563]">{list.name}</p>
         </div>
         <div>
-          <img src="/list/bell.png" className="h-[40px] w-auto mr-6" alt="bell" />
+          <img src="/list/bell.png" className="h-[40px] w-auto mr-6 align-center" alt="bell" />
         </div>
       </div>
 
       {/* Title + Status + Avatars */}
 <div className="flex justify-between items-center p-4">
   {/* Left: List name + status */}
-  <div className="flex gap-3 items-center">
-    <h1 className="text-[28px] font-semibold">{list.name} -</h1>
-    <p className="bg-[#e4dbee] text-customPurple w-[110px] h-[30px] text-center rounded-md text-[18px] font-medium">
+  <div className="flex gap-3 items-center font-semibold h-[32px]">
+    <h1 className="text-[28px] text-[#1A1F2C]">{list.name} -</h1>
+    <p className="bg-[#662CAA26] text-customPurple w-[110px] h-[30px] text-center rounded-md text-[18px] opacity-100">
       Active
     </p>
   </div>
 
   {/* Right: Avatars row */}
-  <div className="flex items-center gap-2">
-    {/* Assigned people avatars */}
-    {teamMembers.length > 0 ? (
-      teamMembers.slice(0, 5).map((member) => (
-        <Avatar
-          key={member.user_id}
-          name={member.username || "User"}
-          round
-          size="34"
-          textSizeRatio={2.5}
-          colors={[
-            "#fdebec", // softer pink
-            "#e8f7fa", // very light cyan
-            "#ecf8f0", // pale mint green
-            "#fdf8e9", // extra light yellow
-            "#f2f2f3", // lighter gray
-            "#f6e9f7", // pale lavender
-            "#f0faeb", // light pastel green
-            "#eaf2fb", // soft baby blue
-            "#fdeef1", // lighter blush
-            "#f9f5ff"  // very light purple
-          ]}
-          textColor="black"
-          fgColor="black"
-          title={`${member.username} (${member.designation || "—"})`}
-          className="border border-1 cursor-pointer"
-          onClick={() => setShowTeam(true)}
-          
-        />
+<TeamAvatars
+  teamMembers={teamMembers}
+  setShowTeam={setShowTeam}
+  setShowAddPeople={setShowAddPeople}
+  teamList={teamList}
+  fetchTeams={fetchTeams}
+/>
 
-      ))
-    ) : (
-      <p className="text-gray-400 text-sm">No members</p>
-    )}
-
-    {/* If more than 5 members, show +x */}
-   {teamMembers.length > 5 && (
-    <div
-      className="flex items-center justify-center w-9 h-9 rounded-full bg-purple-100 text-[#4b5563] font-semibold text-sm cursor-pointer mr-3"
-      title={`${teamMembers.length - 5} more members`}
-      onClick={() => setShowTeam(true)}
-    >
-    +{teamMembers.length - 5}
-  </div>
-)}
-
-
-    {/* Add People button as avatar */}
-    <div
-      onClick={() => {
-        setShowAddPeople(true);
-        if (teamList.length === 0) fetchTeams();
-      }}
-      className="cursor-pointer flex items-center justify-center rounded-full border-2 border-[#8b5cf6] text-[#8b5cf6] font-semibold hover:bg-purple-100 transition w-[35px] h-[35px]"
-      title="Add People"
-    >
-      <img src="/list/group (2).png" alt="" className="h-5" />
-    </div>
-  </div>
 </div>
 
       {/* Stats */}
       <div className='flex items-center gap-20 p-4'>
-        <div className='flex gap-2 text-[#4b5563]'>
+        <div className='flex gap-2 text-[#4B5563]'>
           <p className='text-[15px]'>Total Cash :</p>
-          <p className='font-medium'>Rs {list.totalSpent ? Number(list.totalSpent).toLocaleString() : 0}/-</p>
+          <p className='font-semibold'>Rs {list.totalSpent ? Number(list.totalSpent).toLocaleString() : 0}/-</p>
         </div>
-        <div className='flex gap-2 text-[#4b5563]'>
+        <div className='flex gap-2 text-[#4B5563]'>
           <p className='text-[15px]'>Budget :</p>
-          <p className='font-medium'>Rs {list.budget ? Number(list.budget).toLocaleString() : 0}/-</p>
+          <p className='font-semibold'>Rs {list.budget ? Number(list.budget).toLocaleString() : 0}/-</p>
         </div>
       </div>
 
       <div className='flex items-center gap-20 ml-4'>
-        <div className='flex gap-2 text-[#4b5563] font-normal'>
+        <div className='flex gap-2 text-[#4B5563]'>
           <p className='text-[15px]'>Dated :</p>
           <p>{list.created_at ? new Date(list.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</p>
         </div>
-        <div className='flex gap-2 font-normal text-[#4b5563]'>
-          <p className='text-[15px]'>Last Added :</p>
+        <div className='flex gap-2 font-normal text-[#4B5563]'>
+          <p className='text-[15px] text-semibold'>Last Added :</p>
           <p>{list.lastAdded ? new Date(list.lastAdded).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : "—"}</p>
         </div>
       </div>
+      <ExportButtons data={expenses} filename={list.name} />
+
 
 
 
@@ -374,7 +327,7 @@ const handleAddPeople = async () => {
 
 
       {/* Purple line */}
-      <div className='max-w-full mx-4 mt-3 bg-[#cfbee3] h-[1px]'></div>
+      <div className='max-w-full mx-4 bg-[#662CAA4D] h-[1px]'></div>
 
       <ListDetails expenses={expenses} list={list} />
 

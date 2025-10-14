@@ -27,7 +27,6 @@ const ClosedCard = () => {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-3">Lists</h2>
       <div className="flex flex-wrap gap-5">
         {loading ? (
           <p className="text-sm text-gray-500">Loading lists...</p>
@@ -37,25 +36,25 @@ const ClosedCard = () => {
           lists.map((list) => (
             <div
               key={list.id}
-              className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md"
+              className="border-[#e0d5ee] border w-[304px] h-[128px] flex justify-between p-4 rounded-md hover:shadow-md transition-shadow"
             >
               <div>
-                <h1 className="text-[#4b5563] text-[13px] font-bold">
+                <h1 className="text-[#4B5563] text-[15px] font-bold">
                   {list.name}
                 </h1>
-                <p className="text-[11px] font-light mt-1">
+                <p className="text-[11px] text-[#4B5563] font-light mt-1">
                   Budget: Rs.{list.budget}/-
                 </p>
-                <p className="text-[11px] font-light mt-1">
+                <p className="text-[11px] text-[#4B5563] font-light mt-1">
                   Spent: Rs.{list.total}/-
                 </p>
-                <p className="text-[11px] font-light mt-1">
+                <p className="text-[11px] text-[#4B5563] font-light mt-1">
                   Dated: {new Date(list.created_at).toLocaleDateString()}
                 </p>
               </div>
 
               <div>
-                <div className="w-[100px] h-[25px] border-2 rounded-[3px] border-[#662caa4d] flex justify-center items-center gap-2 text-[11px] text-[#4b5563] font-medium cursor-pointer">
+                <div className="w-[100px] h-[25px] border b-1 rounded-[3px] border-[#662CAA33] flex justify-center items-center gap-2 text-[11px] text-[#662CAA] font-medium">
                   <p>View List</p>
                   <ArrowRight className="h-[14px] text-[#4b5563]" />
                 </div>
