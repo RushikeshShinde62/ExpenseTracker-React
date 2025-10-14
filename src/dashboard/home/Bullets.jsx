@@ -224,7 +224,9 @@ const Bullets = ({ setActivePage }) => {
           </div>
 
           {/* ===== Active Lists ===== */}
-          <ListsCard onListClick={handleListClick} />
+          <div className="mt-1">
+            <ListsCard onListClick={handleListClick} />
+          </div>
 
           {/* ===== Closed Lists ===== */}
           <div className="flex items-center justify-between mt-3">
@@ -243,7 +245,7 @@ const Bullets = ({ setActivePage }) => {
             </div>
           </div>
 
-          <div className="mt-3">
+          <div className="mt-1">
             <ClosedCard />
           </div>
 
