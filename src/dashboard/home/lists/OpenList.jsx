@@ -233,7 +233,7 @@ const handleAddPeople = async () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Breadcrumb bar */}
-      <div className="flex justify-between -mt-[21px] -ml-8 border border-b-[#E4E4E4] items-center h-[60px] bg-white w-[calc(99vw-70px)]">
+      <div className="flex justify-between -mt-[21px] -ml-8 border border-b-[#E4E4E4] items-center h-[60px] bg-white w-[calc(99vw-70px)] border-t border-l border-b border-r-0">
         <div className="flex gap-3 mx-11 mt-1 text-[15px]">
           <Link to="/app/home">
           <p onClick={() => setActivePage("home")} className="font-light text-[#4B5563] text-sm cursor-pointer">Home</p>
