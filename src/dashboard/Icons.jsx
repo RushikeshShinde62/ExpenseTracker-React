@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import AddUser from "../dashboard/home/AddUser";
+import Avatar from "react-avatar";
+
 
 const Icons = () => {
   const [showMenu, setShowMenu] = useState(false);
@@ -128,7 +130,7 @@ const handleCancelAddUser = () => {
         />
 
         {showMenu && (
-          <div className="absolute right-0 mt-2 w-[151px] h-[194px] rounded-sm border z-30 bg-white text-[#4b5563] shadow-sm shadow-[#662caa4d]">
+          <div className="absolute right-0 mt-2 w-[151px] h-auto rounded-sm border z-30 bg-white text-[#4b5563] shadow-sm shadow-[#662caa4d]">
             <div className="flex text-[10px] font-medium p-2">
               <h1>People </h1> <p> ({members.length}) </p>
             </div>
@@ -136,16 +138,27 @@ const handleCancelAddUser = () => {
               {members.map((user) => (
                 <div
                   key={user.id}
-                  className="flex items-center justify-center mb-3 gap-2"
+                  className="flex ml-8 mb-3 gap-2"
                 >
-                  <img src={user.avatar} className="h-[25px] w-auto" />
+                  <Avatar
+                    name={user.name || "User"}
+                    size="25"
+                    round
+                    textSizeRatio={2.5}
+                    fgColor="black"
+                    colors={[
+                      "#fdebec", "#e8f7fa", "#ecf8f0", "#fdf8e9",
+                      "#f2f2f3", "#f6e9f7", "#f0faeb", "#eaf2fb",
+                      "#fdeef1", "#f9f5ff"
+                    ]}
+                  />
                   <p className="text-[9px] text-[#4B5563] font-light">
                     {user.name}
                   </p>
                 </div>
               ))}
             </div>
-            <div className="bg-[#662caa4d] h-[1px] "></div>
+            <div className="bg-[#662ca4d] h-[1px] "></div>
             <div
               className="flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 p-2"
               onClick={handleAddPeopleClick}
