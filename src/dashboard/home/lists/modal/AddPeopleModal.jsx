@@ -41,7 +41,7 @@ const AddPeopleModal = ({
         className="bg-white rounded-lg shadow-lg w-[400px] max-h-[70vh] overflow-y-auto p-6 animate-fadeIn"
       >
         {/* Header */}
-        <div className="flex justify-between items-center border-b pb-2 mb-3">
+        <div className="flex justify-between items-center pb-2 mb-3">
           <h3 className="font-semibold text-lg text-[#4b5563]">
             Select Users to Add
           </h3>
@@ -58,11 +58,11 @@ const AddPeopleModal = ({
         {error && <p className="text-red-500 text-sm">{error}</p>}
 
         {/* Team List */}
-        <div className="max-h-[250px] overflow-y-auto space-y-2">
+        <div className="max-h-[295px] overflow-y-auto space-y-2">
           {teamList.map((member) => (
             <label
               key={member.team_id}
-              className="flex items-center gap-3 py-2 border-b last:border-none cursor-pointer"
+              className="flex items-center gap-3 py-2 pl-4 border-b last:border-none cursor-pointer"
             >
               <input
                 type="checkbox"
@@ -79,7 +79,7 @@ const AddPeopleModal = ({
               <Avatar
                 name={member.username}
                 round={true}
-                size="45"
+                size="30"
                 fgColor="black"
                 colors={[
                     "#F8D7DA", // soft pink
@@ -96,10 +96,10 @@ const AddPeopleModal = ({
               />
 
               <div className="flex flex-col flex-1">
-                <span className="text-gray-800 font-medium text-sm">
+                <span className="text-[#1A1F2C] font-medium text-sm">
                   {member.username}
                 </span>
-                <span className="text-gray-500 text-xs">
+                <span className="text-[#1A1F2C] font-light text-xs">
                   {member.designation}
                 </span>
               </div>
