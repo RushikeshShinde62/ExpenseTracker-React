@@ -5,6 +5,7 @@ import { supabase } from "@/supabase/SupaBaseClient";
 const RemoveUserModal = ({ onClose, ownerId, memberId, onUserRemoved, teamId, listId }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  
 
   const handleConfirmRemove = async () => {
     setLoading(true);
@@ -54,33 +55,35 @@ const RemoveUserModal = ({ onClose, ownerId, memberId, onUserRemoved, teamId, li
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center">
-      <div className="bg-white p-6 rounded-xl shadow-lg w-[350px] text-center">
-        <h2 className="text-lg font-semibold mb-3 text-gray-800">Remove User</h2>
-        <p className="text-sm text-gray-600 mb-6">
-          Are you sure you want to remove this user?
-        </p>
+   <div className="fixed inset-0 z-50 bg-black/10 flex items-center justify-center">
+  <div className="bg-white p-6 rounded-lg shadow-xl w-[380px] text-center relative">
 
-        {error && <p className="text-sm text-red-500 mb-3">{error}</p>}
+    <h2 className="text-lg font-semibold mb-3 text-[#1A1F2C]">Remove User ?</h2>
+    <p className="text-xs text-[#1A1F2C] mb-10 mt-10">
+      Are you sure you want to remove this user
+    </p>
 
-        <div className="flex justify-center gap-4">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 border border-2 hover:bg-gray-300 rounded-md text-sm"
-            disabled={loading}
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleConfirmRemove}
-            className="px-4 py-2 bg-purple-700 text-white rounded-md text-sm"
-            disabled={loading}
-          >
-            {loading ? "Removing..." : "Remove"}
-          </button>
-        </div>
-      </div>
+    {error && <p className="text-sm text-red-500 mb-3">{error}</p>}
+
+    <div className="flex justify-center gap-4">
+      <button
+        onClick={onClose}
+        className="px-4 py-2 border border-[#662CAA] text-[#662CAA] rounded-md text-sm hover:bg-purple-50"
+        disabled={loading}
+      >
+        Cancel
+      </button>
+      <button
+        onClick={handleConfirmRemove}
+        className="px-4 py-2 bg-[#662CAA] text-white rounded-md text-sm hover:bg-purple-800"
+        disabled={loading}
+      >
+        {loading ? "Removing..." : "Remove"}
+      </button>
     </div>
+  </div>
+</div>
+
   );
 };
 

@@ -5,13 +5,11 @@ import OpenTeamDetail from "./teams/OpenTeamDetail";
 import AddUser from "./AddUser"; 
 import { supabase } from "@/supabase/SupaBaseClient";
 import { useLocation } from "react-router-dom";
+import Icons from "../Icons";
 
 const Teams = ({ setActivePage }) => {
   const [displayDetail, setDisplayDetail] = useState(false);
-  const [showAddUserModal, setShowAddUserModal] = useState(false);
   const [currentUserId, setCurrentUserId] = useState(null);
-  const [showMenu, setShowMenu] = useState(false);
-  const [teamUsers, setTeamUsers] = useState([]);
   const [selectedMember, setSelectedMember] = useState(null); // New state
   const menuRef = useRef(null);
 
@@ -93,31 +91,6 @@ useEffect(() => {
     setSelectedMember(null);
   };
 
-  // Dropdown toggle
-  const toggleMenu = () => setShowMenu((prev) => !prev);
-
-  // Open AddUser modal
-  const handleAddPeopleClick = () => {
-    setShowAddUserModal(true);
-    setShowMenu(false);
-  };
-
-  // Handle saving new user
-  const handleSaveUser = (newUserData) => {
-    const newUser = {
-      user_id: newUserData.id || teamUsers.length + 1,
-      name: newUserData.username || newUserData.name,
-      role: newUserData.designation,
-      email: newUserData.email,
-      avatar: "/list/profile2.png",
-    };
-
-    setTeamUsers((prev) => [...prev, newUser]);
-    setShowAddUserModal(false);
-  };
-
-  // Handle cancel
-  const handleCancelAddUser = () => setShowAddUserModal(false);
 
   return (
     <div>
@@ -164,34 +137,7 @@ useEffect(() => {
                 />
               </div>
             </div>
-
-            {/* Right Side: Logos */}
-            <div className="flex gap-3 items-center">
-              <img src="/list/filter.png" className="h-[20px] w-auto" />
-              <img src="/list/dashboard.png" className="h-[20px] w-auto" />
-              <img src="/list/group (2).png" className="h-[20px] w-auto" />
-              <img
-                src="/list/arrow (3).png"
-                ref={menuRef}
-                onClick={toggleMenu}
-                className="h-[20px] cursor-pointer w-auto"
-              />
-
-              {/* Dropdown */}
-              {showMenu && (
-                <div className="absolute right-0 top-full mt-2 w-[151px] rounded-sm border z-30 bg-white text-[#4b5563] shadow-sm shadow-[#662caa4d] p-2">
-                  <div
-                    className="flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 p-2"
-                    onClick={handleAddPeopleClick}
-                  >
-                    <img src="/list/pluspro.png" className="h-[25px] w-auto" />
-                    <p className="text-[9px] text-[#4b5563] font-medium">
-                      Add People
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
+             <Icons />
           </div>
 
           {/* MAIN TEAMS CARDS */}
@@ -199,15 +145,6 @@ useEffect(() => {
             displayDetail={displayDetail}
             NavigateToDetails={NavigateToDetails}
           />
-
-          {/* AddUser Modal */}
-          {showAddUserModal && currentUserId && (
-            <AddUser
-              onSave={handleSaveUser}
-              onCancel={handleCancelAddUser}
-              ownerUserId={currentUserId}
-            />
-          )}
         </>
       ) : (
         <OpenTeamDetail
