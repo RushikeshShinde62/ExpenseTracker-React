@@ -1,11 +1,11 @@
 import { Search } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
-import { Link, useLocation, useParams } from "react-router-dom"; // ✅ added useParams
+import { Link, useLocation, useParams } from "react-router-dom"; 
 import ListsCard from "../../components/cards/ListsCard";
 import ClosedCard from "../../components/cards/ClosedCard";
 import OpenList from "../../dashboard/home/lists/OpenList";
 import { supabase } from "@/supabase/SupaBaseClient";
-import AddUser from "./AddUser";
+import Icons from "../Icons";
 
 const Bullets = ({ setActivePage }) => {
   const [showMenu, setShowMenu] = useState(false);
@@ -13,13 +13,7 @@ const Bullets = ({ setActivePage }) => {
   const [selectedListId, setSelectedListId] = useState(null);
   const [activeCount, setActiveCount] = useState(0);
   const [totalCash, setTotalCash] = useState(0);
-  const [showAddUserModal, setShowAddUserModal] = useState(false);
   const [currentUserId, setCurrentUserId] = useState(null);
-  const [users, setUsers] = useState([
-    { id: 1, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
-    { id: 2, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
-    { id: 3, name: "Vishal Dharankar", avatar: "/list/profile2.png" },
-  ]);
 
   const menuRef = useRef(null);
   const location = useLocation();
@@ -68,28 +62,6 @@ const Bullets = ({ setActivePage }) => {
   const handleListClick = (listId) => {
     setSelectedListId(listId);
     setShowOpenList(true);
-  };
-
-  const handleAddPeopleClick = () => {
-    console.log("Add People Clicked");
-    setShowAddUserModal(true);
-  };
-
-  const handleSaveUser = (newUserData) => {
-    console.log("New User Added from Edge Function:", newUserData);
-    const newUser = {
-      id: users.length + 1,
-      name: newUserData.username || newUserData.name,
-      avatar: "/list/profile2.png",
-      email: newUserData.email,
-      designation: newUserData.designation,
-    };
-    setUsers((prevUsers) => [...prevUsers, newUser]);
-    setShowAddUserModal(false);
-  };
-
-  const handleCancelAddUser = () => {
-    setShowAddUserModal(false);
   };
 
   // ✅ Fetch list count + total cash
@@ -157,47 +129,8 @@ const Bullets = ({ setActivePage }) => {
             </div>
 
             {/* Right side: Icons */}
-            {/* Right side: Icons */}
-            <div className="flex items-center gap-3">
-              <img src="/list/filter.png" className="h-[20px] w-auto" style={{ filter: "brightness(0)" }} />
-              <img src="/list/dashboard.png" className="h-[20px] w-auto" style={{ filter: "brightness(0)" }}  />
-              <img src="/list/group (2).png" className="h-[20px] w-auto" style={{ filter: "brightness(0)" }}  />
-
-              {/* Arrow button with relative wrapper */}
-              <div className="relative">
-               <img
-                 src="/list/arrow (3).png"
-                  ref={menuRef}
-                  onClick={toggleMenu}
-                  className="h-[20px] w-auto cursor-pointer"  
-                  style={{ filter: "invert(47%) sepia(86%) saturate(4896%) hue-rotate(258deg) brightness(0) contrast(101%)" }} // purple
-                />
-
-                {/* Dropdown menu */}
-                { showMenu && (
-                  <div className="absolute  right-0 mt-2 w-[151px] h-[194px] rounded-sm border z-30 bg-white text-[#4b5563]   shadow-sm shadow-[#662caa4d]">
-                    <div className="flex text-[10px] font-medium p-2">
-                      <h1>People </h1> <p> ({users.length}) </p>
-                    </div>
-                    <div>
-                      {users.map((user) => (
-                        <div key={user.id} className="flex items-center justify-center mb-3 gap-2">
-                          <img src={user.avatar} className="h-[25px] w-auto" />
-                          <p className="text-[9px] text-[#4B5563] font-light">{user.name}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="bg-[#662caa4d] h-[1px]  "></div>
-                    <div
-                      className="flex items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 p-2"
-                      onClick={handleAddPeopleClick}
-                    >
-                      <img src="/list/pluspro.png" className="h-[25px] w-auto " />
-                      <p className="text-[9px] text-[#4B5563] font-semibold ">Add People</p>
-                    </div>
-                  </div>
-                )}
-              </div>
+            <div className="flex items-center gap-3">             
+              <Icons />
             </div>
           </div>
 
@@ -248,14 +181,6 @@ const Bullets = ({ setActivePage }) => {
           <div className="mt-1">
             <ClosedCard />
           </div>
-
-          {showAddUserModal && currentUserId && (
-            <AddUser
-              onSave={handleSaveUser}
-              onCancel={handleCancelAddUser}
-              ownerUserId={currentUserId}
-            />
-          )}
         </>
       ) : (
         <OpenList
