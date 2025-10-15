@@ -230,6 +230,44 @@ const handleAddPeople = async () => {
   if (errorMsg) return <div className="p-6"><p className="text-red-500">Error: {errorMsg}</p></div>;
   if (!list) return <div className="p-6"><p className="text-gray-600">List not found</p></div>;
 
+const handleRemoveMembers = async (userIds) => {
+  try {
+    if (userIds.length === 0) return;
+
+    // 1️⃣ Find team_ids in list_shares for these members
+    const { data: teamsToDelete, error: fetchError } = await supabase
+      .from('teams')
+      .select('id')
+      .in('m_id', userIds);
+
+    if (fetchError) throw new Error(fetchError.message);
+
+    const teamIds = teamsToDelete.map(t => t.id);
+
+    if (teamIds.length === 0) return;
+
+    // 2️⃣ Delete from list_shares where list_id = listId and team_id IN teamIds
+    const { error } = await supabase
+      .from('list_shares')
+      .delete()
+      .eq('list_id', listId)
+      .in('team_id', teamIds);
+
+    if (error) throw new Error(error.message);
+
+    // 3️⃣ Update UI
+    setTeamMembers(prev =>
+      prev.filter(member => !userIds.includes(member.user_id))
+    );
+    window.location.reload();
+  } catch (err) {
+    console.error("❌ Failed to remove members:", err.message);
+  }
+};
+
+
+
+
   return (
     <div className="min-h-screen bg-white">
       {/* Breadcrumb bar */}
@@ -311,7 +349,9 @@ const handleAddPeople = async () => {
   teamMembers={teamMembers}
   loading={teamLoading}
   error={teamError}
+  onRemove={handleRemoveMembers}
 />
+
 
 <AddPeopleModal
   show={showAddPeople}

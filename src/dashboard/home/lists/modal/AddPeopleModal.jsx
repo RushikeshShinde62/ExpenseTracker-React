@@ -62,7 +62,7 @@ const AddPeopleModal = ({
           {teamList.map((member) => (
             <label
               key={member.team_id}
-              className="flex items-center gap-3 py-2 pl-4 border-b last:border-none cursor-pointer"
+              className="flex items-center gap-3 py-2 pl-4 last:border-none cursor-pointer"
             >
               <input
                 type="checkbox"
