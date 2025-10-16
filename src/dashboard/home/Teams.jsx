@@ -101,27 +101,27 @@ useEffect(() => {
             <div className="flex gap-3 mx-11 mt-1 text-[15px]">              
               <p
                 onClick={() => setActivePage("home")}
-                className="font-normal cursor-pointer"
+                className="font-light text-[#4B5563] cursor-pointer"
               >
                 Home
               </p>
               <img
                 src="/list/arrow.png"
-                className="h-[11px] w-auto mt-2"
+                className="h-[10px] w-auto mt-1"
                 alt="arrow"
               />
-                <p className="font-semibold text-[#4b5563]">Teams</p>
+                <p className="font-semibold text-[#4B5563]">Teams</p>
             </div>
             <div>
-              <img src="/list/bell.png" className="h-[40px] w-auto mr-6" />
+              <img src="/list/bell.png" className="h-[40px] w-auto mr-14 mt-1" />
             </div>
           </div>
 
           {/* TEAMS AND SEARCHBAR */}
-          <div className="p-3 flex items-center justify-between relative">
+          <div className="pr-3 pt-3 flex items-center justify-between mb-6">
             {/* Left Side: Teams Heading */}
-            <div className="flex items-center justify-between mb-6 max-w-[500px]">
-              <h1 className="text-[24px] font-semibold">Teams</h1>
+            <div className="flex items-center max-w-[480px]">
+              <h1 className="text-[28px] font-inter text-[#1A1F2C] font-semibold">Teams</h1>
 
               {/* Search box */}
               <div className="relative flex items-center">
@@ -137,7 +137,10 @@ useEffect(() => {
                 />
               </div>
             </div>
-             <Icons />
+            <div className="flex items-center mr-12">
+              <Icons />
+            </div>
+            
           </div>
 
           {/* MAIN TEAMS CARDS */}

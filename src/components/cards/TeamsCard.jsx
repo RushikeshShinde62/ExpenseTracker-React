@@ -2,8 +2,10 @@ import React, { useState, useEffect, useRef } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
 import AddUser from "../../dashboard/home/AddUser";
 import { Link } from "react-router";
-import Skeleton from 'react-loading-skeleton'
-import 'react-loading-skeleton/dist/skeleton.css'
+import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
+import Avatar from "react-avatar";
+
 
 const TeamsCard = ({ NavigateToDetails }) => {
   const [profiles, setProfiles] = useState([]);
@@ -108,44 +110,55 @@ if (loading)
           </button>
         </div>
       ) : (
-        <div className="flex flex-wrap gap-10">
-{profiles.map((profile, index) => (
-   <Link to="/app/teams/openTeam" key={profile.user_id || index}>
-  <div
-    key={profile.user_id || index}
-    onClick={() => NavigateToDetails(profile)} // <-- pass the whole profile
-    className="border border-[#e0d5ee] cursor-pointer h-[100px] w-[291px] bg-white rounded-[10px]"
-  >
-    <div className="p-4 flex gap-4">
-      <img src={profile.img} className="h-[40px] w-auto" alt={profile.name} />
-      <div className="flex flex-col gap-[2px]">
-        <h1 className="font-semibold text-[15px]">{profile.name}</h1>
-        <p className="text-[11px] text-[#4b5563] font-medium">{profile.role}</p>
-        <p className="text-[#4b5563] text-[9px] font-medium">{profile.email}</p>
+        <div className="flex flex-wrap gap-x-[44px] gap-y-8">
+        {profiles.map((profile, index) => (
+         <Link to="/app/teams/openTeam" key={profile.user_id || index}>
+        <div
+          key={profile.user_id || index}
+          onClick={() => NavigateToDetails(profile)} // <-- pass the whole profile
+          className="border border-[#662CAA33] cursor-pointer h-[100px] w-[310px] bg-[#FFFFFF] rounded-[10px]"
+          >
+          <div className="p-4 flex gap-4">
+                <Avatar
+                  name={profile.name || "User"} // Fallback to "User" if name is missing
+                  size="40"
+                  round
+                  textSizeRatio={2.5}
+                  fgColor="black"
+                  maxInitials={2} // <-- limit to 2 initials
+                  colors={[
+                    "#fae0e1ff", "#daf3f8ff", "#d6f9e2ff", "#f4e8c5ff",
+                    "#ddddf0ff", "#f2c8f5ff", "#e4f8daff", "#eaf2fb",
+                    "#ddc0c6ff", "#f9f5ff"
+                  ]}
+                  className="border"
+                  />
+                <div className="flex flex-col gap-y-[1px]">
+                  <p className="font-semibold text-[#1A1F2C] -mb-1 text-[18px]">{profile.name}</p>
+                  <p className="text-[13px] text-[#4B5563] font-medium">{profile.role}</p>
+                  <p className="text-[#4B5563] text-[11px] font-medium">{profile.email}</p>
+                </div>
+              </div>
+              <div className="flex justify-end mr-4 -mt-[82px]">
+              <img
+                src="/list/arrow2.png"
+                className="h-[20px] w-auto rounded-full border border-customPurple"
+                alt="arrow"
+              />
+            </div>
+          </div>
+          </Link>
+        ))}
       </div>
-    </div>
-    <div className="flex justify-end mr-4 -mt-[82px]">
-      <img
-        src="/list/arrow2.png"
-        className="h-[20px] w-auto rounded-full border border-customPurple"
-        alt="arrow"
+  )}
+    {showAddUserModal && (
+      <AddUser
+        onSave={handleSaveUser}
+        onCancel={handleCancelAddUser}
+        ownerUserId={currentUserId}
       />
-    </div>
+    )}
   </div>
-  </Link>
-))}
-
-        </div>
-      )}
-
-      {showAddUserModal && (
-        <AddUser
-          onSave={handleSaveUser}
-          onCancel={handleCancelAddUser}
-          ownerUserId={currentUserId}
-        />
-      )}
-    </div>
   );
 };
 
