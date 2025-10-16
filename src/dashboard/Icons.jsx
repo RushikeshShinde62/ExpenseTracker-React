@@ -151,8 +151,9 @@ const handleCancelAddUser = () => {
                       "#f2f2f3", "#f6e9f7", "#f0faeb", "#eaf2fb",
                       "#fdeef1", "#f9f5ff"
                     ]}
+                    className="border"
                   />
-                  <p className="text-[9px] text-[#4B5563] font-light">
+                  <p className="text-[11px] text-[#4B5563] font-light">
                     {user.name}
                   </p>
                 </div>
