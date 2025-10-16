@@ -100,7 +100,7 @@ const handleCancelAddUser = () => {
 
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3 h-[24px] w-[128px]">
       <img
         src="/list/filter.png"
         className="h-[20px] w-auto"
@@ -147,12 +147,13 @@ const handleCancelAddUser = () => {
                     textSizeRatio={2.5}
                     fgColor="black"
                     colors={[
-                      "#fdebec", "#e8f7fa", "#ecf8f0", "#fdf8e9",
-                      "#f2f2f3", "#f6e9f7", "#f0faeb", "#eaf2fb",
-                      "#fdeef1", "#f9f5ff"
+                      "#fae0e1ff", "#daf3f8ff", "#d6f9e2ff", "#f4e8c5ff",
+                      "#ddddf0ff", "#f2c8f5ff", "#e4f8daff", "#eaf2fb",
+                      "#ddc0c6ff", "#f9f5ff"
                     ]}
+                    className="border"
                   />
-                  <p className="text-[9px] text-[#4B5563] font-light">
+                  <p className="text-[11px] text-[#4B5563] font-light">
                     {user.name}
                   </p>
                 </div>

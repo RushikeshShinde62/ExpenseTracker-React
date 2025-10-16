@@ -35,12 +35,12 @@ const TeamsPageTables = ({ userId }) => {
         {buttons.map((btn) => (
           <div
             key={btn.id}
-            className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[128px] h-[32px] text-[13px] font-medium cursor-pointer ${
+            className={`flex justify-center items-center rounded-full gap-2 border border-gray-300 w-[100px] h-[25px] text-[13px] font-medium cursor-pointer ${
               active === btn.label ? "bg-[#4b5563] text-white" : ""
             }`}
             onClick={() => setActive(btn.label)}
           >
-            <p>{btn.label}</p>
+            <p className="text-[11px] font-semibold">{btn.label}</p>
           </div>
         ))}
       </div>
