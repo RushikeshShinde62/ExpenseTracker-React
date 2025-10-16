@@ -29,21 +29,39 @@ export default function HomePage() {
   const activeTab = getCurrentTab();
 
   useEffect(() => {
-    const fetchUser = async () => {
-      const { data, error } = await supabase.auth.getUser();
-      if (error) {
-        console.error("Error fetching user:", error.message);
-        return;
-      }
-      if (data.user) {
-        const fullName = data.user.user_metadata?.name || data.user.email;
-        const firstName = fullName.split(" ")[0];
-        setUserName(firstName);
-      }
-    };
+  const fetchUser = async () => {
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
 
-    fetchUser();
-  }, []);
+    if (userError) {
+      console.error("Error fetching auth user:", userError.message);
+      return;
+    }
+
+    if (!user) return;
+
+    // Fetch profile data from your 'profiles' table using user.id
+    const { data: profileData, error: profileError } = await supabase
+      .from("profiles")
+      .select("username, email")
+      .eq("user_id", user.id)
+      .single();
+
+    if (profileError) {
+      console.error("Error fetching profile:", profileError.message);
+      // fallback: display auth email if profile missing
+      setUserName(user.email);
+      return;
+    }
+
+    // Prefer username if available, else email
+    setUserName(profileData.username || profileData.email);
+  };
+
+  fetchUser();
+}, []);
 
   const handleCreateListClick = (e) => {
     e.preventDefault();
