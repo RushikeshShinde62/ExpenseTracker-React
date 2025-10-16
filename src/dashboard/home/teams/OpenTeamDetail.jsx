@@ -3,6 +3,7 @@ import MainSideBar from '../../../components/sidebar/MainSideBar';
 import TeamsPageTables from './TeamsPageTables';
 import RemoveUserModal from '../RemoveUserModal';
 import { Link } from 'react-router-dom';
+import Avatar from "react-avatar";
 
 const OpenTeamDetail = ({ NaviagteBacktoTeams, setActivePage, selectedMember, ownerId }) => {
   const [showRemoveModal, setShowRemoveModal] = useState(false);
@@ -40,7 +41,20 @@ const OpenTeamDetail = ({ NaviagteBacktoTeams, setActivePage, selectedMember, ow
       {/* Profile Section */}
       <div className="flex items-start p-6 gap-4">
         <div>
-          <img src={img} className="h-[50px] w-auto rounded-full" alt={name} />
+<Avatar
+  name={name}
+  size="50"
+  round
+  textSizeRatio={2.5}
+  fgColor="black"
+  maxInitials={2}
+  colors={[
+    "#fae0e1ff", "#daf3f8ff", "#d6f9e2ff", "#f4e8c5ff",
+    "#ddddf0ff", "#f2c8f5ff", "#e4f8daff", "#eaf2fb",
+    "#ddc0c6ff", "#f9f5ff"
+  ]}
+  className='border'
+/>
         </div>
         <div className="mt-3 w-full">
           <div className="flex justify-between items-start">

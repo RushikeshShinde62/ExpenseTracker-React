@@ -148,8 +148,8 @@ const handleCancelAddUser = () => {
                     fgColor="black"
                     colors={[
                       "#fae0e1ff", "#daf3f8ff", "#d6f9e2ff", "#f4e8c5ff",
-                              "#ddddf0ff", "#f2c8f5ff", "#e4f8daff", "#eaf2fb",
-                              "#ddc0c6ff", "#f9f5ff"
+                      "#ddddf0ff", "#f2c8f5ff", "#e4f8daff", "#eaf2fb",
+                      "#ddc0c6ff", "#f9f5ff"
                     ]}
                     className="border"
                   />
