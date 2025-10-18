@@ -87,15 +87,17 @@ export default function HomePage() {
           </p>
 
           <div className="relative flex items-center mt-7 ml-10 mb-5 max-w-[306px]">
-            <Search
-              strokeWidth={2}
-              className="absolute left-3 text-gray-400 cursor-pointer h-[15px] w-[15px]"
-              onClick={() => console.log("Search clicked")}
-            />
-            <input
-              type="text"
-              className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full text-gray-800 border border-gray-300 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
-            />
+          <Search
+            strokeWidth={2}
+            className="absolute left-3 text-purple-400 cursor-pointer h-[15px] w-[15px]"
+            onClick={() => console.log("Search clicked")}
+          />
+          <input
+            type="text"
+            className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full 
+                       text-gray-800 border-none shadow-sm bg-white
+                       focus:outline-none focus:ring-1 focus:ring-gray-200"
+          />
           </div>
         </div>
 
