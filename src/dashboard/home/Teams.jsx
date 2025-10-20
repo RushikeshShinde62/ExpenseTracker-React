@@ -93,7 +93,7 @@ useEffect(() => {
 
 
   return (
-    <div>
+    <div className="ml-2">
       {!displayDetail ? (
         <>
           {/* HeaderBar */}

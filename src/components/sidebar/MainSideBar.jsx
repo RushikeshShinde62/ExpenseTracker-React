@@ -2,7 +2,7 @@ import { Menu } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import { supabase } from "@/supabase/SupaBaseClient";
-
+// ...existing code...
 const MainSideBar = () => {
   const [userName, setUserName] = useState("");
   const navigate = useNavigate();
@@ -60,15 +60,7 @@ useEffect(() => {
   };
 
   return (
-    <div className="drawer lg:drawer-open min-h-screen">
-  <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
-
-  {/* SIDEBAR */}
-  <div className="drawer-side z-30">
-    <label htmlFor="my-drawer-2" className="drawer-overlay"></label>
-
-    {/* FIXED SIDEBAR (border moved here) */}
-    <div className="flex flex-col justify-between items-center w-80 max-w-[71px] h-screen bg-#E4E4E4 border-r-2 fixed left-0 top-0">
+    <div className="flex flex-col justify-between items-center w-80 max-w-[71px] h-screen bg-#E4E4E4 border-r-2 fixed left-0 top-0 z-30">
       {/* Logo */}
       <div className="flex flex-col items-center">
         <Link to="/app/home">
@@ -112,10 +104,8 @@ useEffect(() => {
         <p className="text-[12px]">{userName || "...."}</p>
       </div>
     </div>
-  </div>
-</div>
-
   );
 };
 
 export default MainSideBar;
+// ...existing code...

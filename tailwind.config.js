@@ -4,6 +4,7 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: false, // disable Tailwind dark mode completely
   theme: {
     extend: {
       colors: {
@@ -11,8 +12,11 @@ export default {
       },
     },
   },
-plugins: [
-  require('daisyui'),
-]
-
-}
+  plugins: [
+    require('daisyui'),
+  ],
+  daisyui: {
+    themes: ['light'], // only use light theme
+    darkTheme: false,   // prevent dark theme switching
+  },
+};

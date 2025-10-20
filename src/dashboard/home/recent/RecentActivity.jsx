@@ -99,7 +99,7 @@ const RecentActivity = () => {
   };
 
   return (
-    <div className="flex flex-col justify-start lg:flex-row lg:justify-between gap-14 3xl:w-[1400px] p-5">
+    <div className="flex flex-col justify-start lg:flex-row lg:justify-between  3xl:w-[1400px] p-5">
       {/* ====================== Recent List ====================== */}
       <div>
         <div className="flex justify-between w-[645px] items-center mb-3">

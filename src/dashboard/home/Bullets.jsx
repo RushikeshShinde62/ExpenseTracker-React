@@ -83,7 +83,7 @@ const Bullets = ({ setActivePage }) => {
   }, []);
 
   return (
-    <div>
+    <div className="ml-2">
       {!showOpenList ? (
         <>
           {/* ===== HeaderBar ===== */}

@@ -91,7 +91,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider  router={router} />;
+  return (
+    <div className="dark:text-[#1A1F2C]">
+      <RouterProvider router={router} />
+    </div>
+  );
 }
 
 export default App;
