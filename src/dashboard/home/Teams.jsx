@@ -124,7 +124,7 @@ useEffect(() => {
               <h1 className="text-[28px] font-inter text-[#1A1F2C] font-semibold">Teams</h1>
 
               {/* Search box */}
-              <div className="relative flex items-center">
+              <div className="ml-2 relative flex items-center">
                 <Search
                   strokeWidth={2}
                   className="absolute left-3 ml-3 text-[#b194d3] cursor-pointer h-[15px] w-[15px]"
@@ -132,12 +132,14 @@ useEffect(() => {
                 />
                 <input
                   type="text"
-                  className="w-[250px] h-[32px] pl-10 pr-3 ms-2 text-sm font-normal rounded-full text-gray-800 border border-gray-200 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
+                  className="w-[306px] h-[32px] pl-10 pr-3 text-sm ml-4 font-normal rounded-full 
+                       text-gray-800 border-none shadow-sm bg-white
+                       focus:outline-none focus:ring-1 focus:ring-gray-200"
                   placeholder="Search..."
                 />
               </div>
             </div>
-            <div className="flex items-center mr-12">
+            <div className="flex items-center mr-10">
               <Icons />
             </div>
             

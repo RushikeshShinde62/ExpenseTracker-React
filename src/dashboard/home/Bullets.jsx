@@ -87,8 +87,8 @@ const Bullets = ({ setActivePage }) => {
       {!showOpenList ? (
         <>
           {/* ===== HeaderBar ===== */}
-          <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)]">
-            <div className="flex gap-3 mx-11 mt-1 text-[15px]">
+          <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white  min-w-screen">
+            <div className="flex gap-3 mx-4 text-[15px]">
               <Link to="/app/home">
                 <p
                   onClick={() => setActivePage("home")}
@@ -123,20 +123,22 @@ const Bullets = ({ setActivePage }) => {
                 />
                 <input
                   type="text"
-                  className="w-full h-[32px] pl-10 pr-3 text-sm font-normal rounded-full text-gray-800 border border-gray-200 placeholder-[#333333CC] focus:outline-none focus:border-gray-400"
+                  className="w-[306px] h-[32px] pl-10 pr-3 text-sm font-normal rounded-full 
+                       text-gray-800 border-none shadow-sm bg-white
+                       focus:outline-none focus:ring-1 focus:ring-gray-200"
                 />
               </div>
             </div>
 
             {/* Right side: Icons */}
-            <div className="flex items-center gap-3">             
+            <div className="flex items-center">             
               <Icons />
             </div>
           </div>
 
 
           {/* ===== Active Cash ===== */}
-          <div className=" flex items-center justify-between">
+          <div className=" flex items-center justify-between mt-4">
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-[18px] font-semibold  text-[#662CAA]">
@@ -157,12 +159,12 @@ const Bullets = ({ setActivePage }) => {
           </div>
 
           {/* ===== Active Lists ===== */}
-          <div className="mt-1">
+          <div className="mt-3">
             <ListsCard onListClick={handleListClick} />
           </div>
 
           {/* ===== Closed Lists ===== */}
-          <div className="flex items-center justify-between mt-3">
+          <div className="flex items-center justify-between mt-8">
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-[18px] font-semibold text-[#4B5563]">Closed</h1>
@@ -178,7 +180,7 @@ const Bullets = ({ setActivePage }) => {
             </div>
           </div>
 
-          <div className="mt-1">
+          <div className="mt-3">
             <ClosedCard />
           </div>
         </>

@@ -26,7 +26,7 @@ const ClosedCard = () => {
   }, []);
 
   return (
-    <div>
+    <div className="mb-8">
       <div className="flex flex-wrap gap-5">
         {loading ? (
           <p className="text-sm text-gray-500">Loading lists...</p>
