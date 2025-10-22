@@ -108,7 +108,7 @@ const AddUser = ({ onSave, onCancel, ownerUserId }) => {
           onChange={(e) => setEmail(e.target.value)}
           disabled={loading}
           required
-          className="w-full px-3 py-2 border border-gray-300 rounded-md text-[#4B5563] focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+          className="w-full px-3 dark:bg-white py-2 border border-gray-300 rounded-md text-[#4B5563] focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
         />
       </div>
 

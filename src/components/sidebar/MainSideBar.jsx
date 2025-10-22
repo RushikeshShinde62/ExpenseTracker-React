@@ -47,7 +47,7 @@ useEffect(() => {
     { id: "home", defaultIcon: "/sidebar/home.png", activeIcon: "/sidebar/activehome.png", path: "/app/home" },
     { id: "bullets", defaultIcon: "/sidebar/bullets.png", activeIcon: "/sidebar/activebullets.png", path: "/app/bullets" },
     { id: "teams", defaultIcon: "/sidebar/teams.png", activeIcon: "/sidebar/activeteams.png", path: "/app/teams" },
-    { id: "notes", defaultIcon: "/sidebar/note.png", activeIcon: "/sidebar/note.png", path: "/app/notes" },
+    // { id: "notes", defaultIcon: "/sidebar/note.png", activeIcon: "/sidebar/note.png", path: "/app/notes" },
   ];
 
   const handleLogout = async () => {

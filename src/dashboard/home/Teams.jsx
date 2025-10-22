@@ -98,7 +98,7 @@ useEffect(() => {
         <>
           {/* HeaderBar */}
           <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white lg:w-[calc(100vw-70px)]">
-            <div className="flex gap-3 mx-11 mt-1 text-[15px]">              
+            <div className="flex gap-3 mx-8 mt-1 text-[15px]">
               <p
                 onClick={() => setActivePage("home")}
                 className="font-light text-[#4B5563] cursor-pointer"

@@ -43,7 +43,6 @@ const Icons = () => {
           .from("teams")
           .select("m_id")
           .eq("owner_id", currentUserId)
-          .limit(3);
 
         if (teamsError) throw teamsError;
         if (!teams || teams.length === 0) return;
