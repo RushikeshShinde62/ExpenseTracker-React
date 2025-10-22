@@ -88,7 +88,7 @@ const Bullets = ({ setActivePage }) => {
         <>
           {/* ===== HeaderBar ===== */}
           <div className="flex justify-between -mt-[21px] -ml-8 border-b-2 items-center h-[60px] bg-white  min-w-screen">
-            <div className="flex gap-3 mx-4 text-[15px]">
+            <div className="flex gap-3 mx-8  text-[15px]">
               <Link to="/app/home">
                 <p
                   onClick={() => setActivePage("home")}
