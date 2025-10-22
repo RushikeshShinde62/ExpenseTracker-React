@@ -88,7 +88,7 @@ const handleLogin = async (e) => {
        
 
       <div className="flex items-center justify-center">
-        <div className="bg-white font-inter p-8 rounded-lg border h-[512px] w-[417px] shadow-[0_0_30px_5px_rgba(232,219,248,1)] 
+        <div className="bg-white dark:bg-white font-inter p-8 rounded-lg border h-[512px] w-[417px] shadow-[0_0_30px_5px_rgba(232,219,248,1)] 
  text-[24px] font-semibold ">
           <div className='flex justify-center  gap-2'>
             <h2 className="text-2xl font-semibold mb-8 text-center">Welcome to </h2> <p className='text-[#662CAA] text-[24px] font-semibold'>Vyay </p> 
@@ -111,7 +111,7 @@ const handleLogin = async (e) => {
             <div className="mb-8 mt-5 font-normal">
               <input
                 type="email"
-                className="p-3 border mt-5 rounded-lg w-[350px] h-[49px] text-lg leading-[49px] focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="p-3 border dark:bg-white mt-5 rounded-lg w-[350px] h-[49px] text-lg leading-[49px] focus:outline-none focus:ring-2 focus:ring-blue-400"
                 value={email}
                 placeholder="Email"
                 onChange={(e) => setEmail(e.target.value)}
@@ -124,7 +124,7 @@ const handleLogin = async (e) => {
             <input
               type={showPassword ? "text" : "password"}
               placeholder='Choose Password'
-              className="p-3 border rounded-lg w-[350px] h-[48px] text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="p-3 border dark:bg-white rounded-lg w-[350px] h-[48px] text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400"
               value={password}
               autoComplete="new-password"
               onChange={(e) => setPassword(e.target.value)}

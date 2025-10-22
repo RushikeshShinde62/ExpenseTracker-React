@@ -141,7 +141,7 @@ const handleSignup = async (e) => {
               <input
                 type="text"
                 placeholder='Name'
-                className="p-3 border rounded-lg w-[350px] h-[48px] text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400 mb-3"
+                className="p-3 border rounded-lg w-[350px] h-[48px] dark:bg-white text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400 mb-3"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 autoComplete="name"
@@ -152,7 +152,7 @@ const handleSignup = async (e) => {
             <div className="mb-5">
               <input
                 type="email"
-                className="p-3 border rounded-lg w-[350px] h-[49px] text-lg leading-[49px] focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="p-3 border rounded-lg w-[350px] h-[49px] dark:bg-white text-lg leading-[49px] focus:outline-none focus:ring-2 focus:ring-blue-400"
                 value={email}
                 placeholder="Email"
                 onChange={(e) => setEmail(e.target.value)}
@@ -165,7 +165,7 @@ const handleSignup = async (e) => {
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder='Choose Password'
-                className="p-3 border rounded-lg w-[350px] h-[48px] text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="p-3 border rounded-lg w-[350px] h-[48px] dark:bg-white text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400"
                 value={password}
                 autoComplete="new-password"
                 onChange={(e) => setPassword(e.target.value)}
@@ -183,7 +183,7 @@ const handleSignup = async (e) => {
               <input
                 type={showConfirmPassword ? "text" : "password"}
                 placeholder='Confirm Password'
-                className="p-3 border rounded-lg w-[350px] h-[48px] text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="p-3 border rounded-lg w-[350px] h-[48px] dark:bg-white text-lg leading-[48px] focus:outline-none focus:ring-2 focus:ring-blue-400"
                 value={confirmPassword}
                 autoComplete="new-password"
                 onChange={(e) => setConfirmPassword(e.target.value)}
