@@ -81,15 +81,8 @@ const RecentActivity = () => {
               </>
             ),
             subMessage: (
-              <>
-                For <b>"{expense.details || "Expense"}"</b> in{" "}
-                <b>"{expense.list_name || "Default"}"</b> list
-              </>
-            ),
-          };
-        })
-        .filter(Boolean);
-
+ 
+ ioj
       setExpenseLogs(formattedLogs);
     } catch (err) {
       console.error("Error fetching recent activity:", err);
