@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 const ListsCard = ({ onListClick }) => {
   const [lists, setLists] = useState([]);
   const [loading, setLoading] = useState(false);
-
   // ✅ Fetch lists
   const fetchLists = async () => {
     const { data, error } = await supabase
