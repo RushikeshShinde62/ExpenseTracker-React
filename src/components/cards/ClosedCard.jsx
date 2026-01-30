@@ -50,7 +50,7 @@ const ClosedCard = () => {
                 </p>
                 <p className="text-[11px] text-[#4B5563] font-light mt-1">
                   Dated: {new Date(list.created_at).toLocaleDateString()}
-                </p>
+                </p> 
               </div>
 
               <div>
